@@ -1,0 +1,24 @@
+# Site settings, used by GitHub Pages' built-in Jekyll build.
+title: Maël Madec
+url: https://mlmdc.github.io
+baseurl: /mlmdc_portfolio
+
+author:
+  name: Maël Madec
+  email: m.madec01@gmail.com
+  linkedin: https://www.linkedin.com/in/mael-madec-01b496436
+  github: https://github.com/mlmdc
+
+# GoatCounter account used for the visit counter (pages are counted as /portfolio_en and /portfolio_fr)
+goatcounter: mlmdc
+
+# Google Search Console: paste the verification code here (the "content" value of the meta tag)
+google_site_verification: ""
+
+# Do not apply GitHub Pages' default theme (the site ships its own stylesheet)
+theme: null
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

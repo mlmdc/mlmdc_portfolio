@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {%- assign pages_by_lang = "/|en,/fr/|fr" | split: "," %}
+  {%- for entry in pages_by_lang %}
+  {%- assign parts = entry | split: "|" %}
+  <url>
+    <loc>{{ parts[0] | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="{{ '/fr/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}"/>
+  </url>
+  {%- endfor %}
+</urlset>

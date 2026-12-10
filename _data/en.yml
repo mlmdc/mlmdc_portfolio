@@ -1,0 +1,522 @@
+# English content: the REFERENCE version of the site.
+# fr.yml must keep exactly the same structure and order (same projects, sections, figures).
+ui:
+  lang: en
+  locale: en_GB
+  html_lang: en
+  title: Portfolio - Maël Madec
+  description: Robotics and engineering portfolio covering control systems, embedded development, modelling and software.
+  job_title: Robotics & Autonomous Systems Engineer
+  og_image: /assets/og/og-en.jpg
+  og_image_alt: Maël Madec, Robotics & Autonomous Systems Engineer — portfolio
+  lang_aria: Language
+  lang_names:
+    fr: Français
+    en: English
+  nav_aria: Main navigation
+  nav:
+  - Projects
+  - Experience
+  - Contact
+  cv_label: Resume
+  cv_aria: Open the PDF resume in a new tab
+  cv_file: assets/cv-en.pdf
+  theme_aria: Dark mode
+  eyebrow: Robotics · control systems · embedded systems
+  interest: Robotics and autonomous systems
+  interests:
+  - Robotics
+  - Embedded systems
+  - Mechatronics
+  - Control systems
+  - Systems modelling
+  - Data analysis
+  hero_copy: Engineering systems from modelling through implementation. Explore projects spanning robotics, control systems, embedded software and data analysis.
+  cta_projects: Explore projects
+  cta_contact: Get in touch
+  projects_title: Projects
+  experience_title: Professional experience
+  contact_title: Get in touch
+  contact_intro: I welcome opportunities in robotics, control systems and systems engineering. Email me or connect with me on LinkedIn and GitHub.
+  email_label: Email
+  view_project: View project
+  more_details: More details
+  less_details: Hide details
+  gallery_of: Gallery of
+  images_of: Images of
+  scroll_left: Scroll images left
+  scroll_right: Scroll images right
+  enlarge_image: 'Enlarge image:'
+  show_details: 'Show details:'
+  license_text: Source code licensed under
+  legal_link: Legal notice
+  legal_title: Legal notice
+  close: Close
+  legal:
+  - label: 'Publisher:'
+    html: Maël Madec — this website is published for non-professional purposes.
+  - label: 'Contact:'
+    html: <a href="mailto:m.madec01@gmail.com">m.madec01@gmail.com</a>
+  - label: 'Publication director:'
+    html: Maël Madec.
+  - label: 'Hosting:'
+    html: GitHub Pages, a service provided by GitHub, Inc., 88 Colin P Kelly Jr. St., San Francisco, CA 94107, United States.
+  - label: 'Image credits:'
+    html: Toulon base photo © Ifremer / Michel Gouillou; Ifremer logo © Ifremer; WAAM process diagram from T. A. Rodrigues et al., “<a href="https://doi.org/10.3390/ma12071121" target="_blank" rel="noopener noreferrer">Current Status and Perspectives on Wire and Arc Additive Manufacturing (WAAM)</a>”, <i>Materials</i>, 12(7), 1121, 2019, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+  lightbox_aria: Image preview
+  lightbox_close_aria: Close image preview
+  prev_image: Previous image
+  next_image: Next image
+projects:
+- type: Collaborative robotics · Robot programming · Motion planning
+  title: 'UR5e Tangram assembly: software and robot programming'
+  summary: A Python/Pygame application lets users compose a Tangram layout and sends the corresponding poses to a UR5e, which rebuilds it.
+  image:
+    src: assets/icons/ur5e_tangram_icon.webp
+    width: 1200
+    height: 900
+    alt: Diagram of the Tangram interface connected to a UR5e robot
+  repo: https://github.com/mlmdc/UR_tangram_control
+  sections:
+  - heading: Goals and scope
+    html: <p>The project links a Tangram layout created on a Pygame screen to its assembly by a <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">UR5e robot</a>. The camera-recognition program and reference-frame calibration were provided at the outset. The project work is focused on the PC-side editor and the UR5e program. The editor lets users arrange the pieces, check for potential collisions and convert the layout into robot poses.</p>
+  - heading: Approach and technical choices
+    html: <p>The <strong>Python</strong> application, built with <a href="https://www.pygame.org/" target="_blank" rel="noopener noreferrer">Pygame</a>, provides a 2D editor with drag-and-drop, snapping, 15-degree rotations and undo. The camera captures the board and maps the detected local frames to the robot's global reference frame. The application converts the layout into six-dimensional poses and sends them over TCP to a <a href="https://www.universal-robots.com/fr/produits/polyscope-5/" target="_blank" rel="noopener noreferrer"><em>Universal Robots</em> PolyScope 5</a> controller. The robot controller interprets the received poses and controls the end effector.</p>
+  - heading: Results and limitations
+    html: <p>The editor, pose conversion, TCP communication and PolyScope program form an end-to-end software and control pipeline. The project includes the PC-side application and the PolyScope program for use with the UR5e, together with a calibration example. <strong>Both programs run directly on the UR5e.</strong> Collision detection between pieces on the physical board and safety checks are not implemented and remain the user's responsibility.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Design and develop 2D software for defining and validating a parts layout.</li><li>Transform geometric layouts into robot poses and transmit commands to the controller.</li><li>Implement communication between a PC application and the robot program.</li><li>Develop and integrate a PolyScope program to interpret received poses and control the gripper.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Programming and interface:</strong> Python, Pygame.</li><li><strong>Robotics:</strong> UR5e, PolyScope 5, gripper.</li><li><strong>Vision and communication:</strong> camera, calibration, TCP.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/tangram-ur5e.webp
+      width: 1000
+      height: 1000
+      alt: UR5e collaborative robot.
+      caption: UR5e collaborative robot.
+    - src: assets/projects/tangram-random-layout.webp
+      width: 1300
+      height: 960
+      alt: Tangram pieces arranged randomly in the editor.
+      caption: Random Tangram layout in the editor.
+    - src: assets/projects/tangram-touching-layout.webp
+      width: 1300
+      height: 1100
+      alt: Tangram pieces arranged together to illustrate collision handling.
+      caption: Tangram layout illustrating collision handling.
+    - src: assets/projects/tangram-layout-balanced.webp
+      width: 1500
+      height: 960
+      alt: Tangram pieces positioned across the editor.
+      caption: Pieces arranged in the editor.
+    - src: assets/projects/tangram-layout-rotated.webp
+      width: 1500
+      height: 960
+      alt: Tangram pieces shown at different orientations in the editor.
+      caption: Pieces shown at different orientations.
+    links:
+    - label: Source code and resources
+      url: https://github.com/mlmdc/UR_tangram_control
+- type: Embedded control · PID control · STM32 firmware
+  title: Embedded control of a DC motor
+  summary: 'Embedded control of a DC motor on an STM32F411 board: motor modelling and PID speed and position control.'
+  image:
+    src: assets/icons/dc_motor_icon.webp
+    width: 1200
+    height: 900
+    alt: DC motor studied in the control project
+  repo: https://github.com/mlmdc/S7-stm32-ips
+  sections:
+  - heading: Goals and scope
+    html: <p>The project develops embedded control for a DC motor, with speed, torque and position as target quantities. The work covers measurement acquisition, actuator drive and the organisation of the control loops. In the implemented scope, PID control is applied to speed and position while torque remains a target rather than a completed control loop.</p>
+  - heading: Approach and technical choices
+    html: '<p>The STM32 board and firmware close the speed-control loop: a motor-mounted encoder supplies speed feedback, a discrete PID controller calculates the command, and the board drives the power stage through PWM. Voltage and current acquisition and serial communication complete the setup. In parallel, measurements and simulations are used to model the motor under no-load and loaded conditions, informing the controller design.</p>'
+  - heading: Results and limitations
+    html: <p>The firmware integrates encoder and ADC acquisition, filtering, PID computation, PWM generation, telemetry and serial communication. It also implements bidirectional control, anti-windup and automatic PID parameter updates. The linked project includes a working example.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Develop a motor model for no-load and loaded operating conditions using measurements and simulation.</li><li>Design and tune discrete PID control for speed and position.</li><li>Integrate sensing, control computation and actuator drive on an embedded target.</li><li>Use measurements and telemetry to assess and adjust controller parameters.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Board and embedded development:</strong> STM32F411, STM32CubeIDE.</li><li><strong>Acquisition and actuation:</strong> encoder, ADC with DMA, PWM, power stage.</li><li><strong>Communication:</strong> UART.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/s7-serial-measurements.webp
+      width: 580
+      height: 455
+      alt: Example of serial motor-speed measurements.
+      caption: Motor-speed responses measured on the real motor, under no-load and loaded conditions.
+    - src: assets/projects/s7-motor-model-comparison.webp
+      width: 981
+      height: 525
+      alt: Comparison of simulated motor responses under no-load and loaded conditions.
+      caption: Comparison of motor models under no-load and loaded conditions.
+    - src: assets/projects/s7-control-interface.webp
+      width: 1600
+      height: 862
+      alt: Motor control and measurement interface developed during the project.
+      caption: Mock-up of the motor-control and measurement interface.
+    note: The model responses are <strong>simulations</strong>; the serial-measurement example shows <strong>data acquired from the real motor</strong>.
+    links:
+    - label: Source code and notebooks
+      url: https://github.com/mlmdc/S7-stm32-ips
+- type: Instrumentation · Experimental modal analysis · Embedded data acquisition
+  title: 'Flexion XS: vibration measurement, control and analysis'
+  summary: 'A teaching platform for studying the vibrations of an instrumented ruler: development of the acquisition chain and analysis of the measurements.'
+  image:
+    src: assets/icons/flexion_xs_icons.webp
+    width: 1200
+    height: 900
+    alt: Flexion XS experimental rig with ruler, motor and measurement electronics
+  repo: https://github.com/mlmdc/Flexion-XS
+  sections:
+  - heading: Goals and scope
+    html: <p>Built around an <a href="https://www.st.com/en/microcontrollers-microprocessors/stm32f411re.html" target="_blank" rel="noopener noreferrer">STM32F411RE</a>, this teaching platform investigates the vibration of a metallic ruler modelled as a thin vibrating beam. Acquired measurements support mechanical modelling and the study of natural frequencies, damping, mode shapes and parameter-estimation methods.</p>
+  - heading: Approach and technical choices
+    html: <p>The STM32 acquires signals -including motor speed and accelerometer data- and drives the actuators. Measurements are streamed over a serial link, processed with Python scripts and saved for offline analysis. The notebooks examine frequency response, estimate natural frequencies and damping, and reconstruct mode shapes. These are compared with an Euler-Bernoulli finite-element beam model using the MAC criterion.</p>
+  - heading: Results and limitations
+    html: <p>The project provides measurement files and notebooks covering free and harmonic responses. They demonstrate the experimental and analysis workflow. Identification of the third mode and repeatability still require further work, so the results do not constitute definitive model validation.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Analyse structural vibration using experimental measurements and mechanical models.</li><li>Characterise frequency and modal responses to assess structural dynamics.</li><li>Plan and conduct free-response and harmonic tests.</li><li>Design and evolve the acquisition chain for platform control and measurement processing.</li><li>Develop and improve an experimental platform from instrumentation through data processing.</li><li>Structure the measurement workflow from embedded acquisition to analysis of recorded data.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Embedded systems and acquisition:</strong> STM32 board, serial communication.</li><li><strong>Programming and analysis:</strong> Python.</li><li><strong>Modelling:</strong> finite elements, Euler-Bernoulli beam, MAC criterion.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/flexion-xs-measurement.webp
+      width: 559
+      height: 413
+      alt: Example time-domain measurement of the vibration response.
+      caption: Example of a vibration measurement.
+    - src: assets/projects/flexion-xs-mode-shape.webp
+      width: 1015
+      height: 294
+      alt: Comparison of measured mode shape with the model.
+      caption: Comparison of measured and modelled mode shapes.
+    - src: assets/projects/montage_complet_vue_haut.webp
+      width: 1600
+      height: 738
+      alt: Complete experimental setup with vibrating ruler and motor, viewed from above.
+      caption: Flexion XS experimental rig, complete top view.
+    - src: assets/projects/montage_vierge.webp
+      width: 1600
+      height: 738
+      alt: Experimental setup with vibrating ruler and motor, viewed from above, without extra cables.
+      caption: Flexion XS experimental rig, top view without unnecessary cabling.
+    - src: assets/projects/flexion-xs-system-diagram.webp
+      width: 770
+      height: 661
+      alt: Overall conceptual diagram of the experimental rig.
+      caption: Conceptual overview of the rig's electronics.
+    links:
+    - label: Firmware, measurements and analysis
+      url: https://github.com/mlmdc/Flexion-XS
+- type: Nonlinear system identification · Fuzzy modelling · Model predictive control
+  title: Fuzzy modelling and control of an aerial crane
+  summary: A modelling study of an aerial crane, comparing fuzzy and neuro-fuzzy models before evaluating predictive control in simulation.
+  image:
+    src: assets/projects/helicrane-clustering-detail.webp
+    width: 570
+    height: 422
+    alt: Aerial-crane operating regions identified by Gustafson-Kessel clustering
+  repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
+  sections:
+  - heading: Goals and scope
+    html: <p>Using a supplied static dataset, the project develops and compares parametric, <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">fuzzy</a> and <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-fuzzy</a> representations of an <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">aerial crane</a>. It then investigates predictive control of the selected fuzzy model in simulation. It is a theoretical, simulation-only study with no direct application to a real aerial crane.</p>
+  - heading: Approach and technical choices
+    html: <p><em>MATLAB</em> scripts and a supplied compiled simulator are used to characterise the crane's dynamics and operating range from pseudo-random binary sequence (PRBS) and step inputs. Gustafson-Kessel clustering partitions the observations into five operating regions. Gaussian membership functions weight regularised least-squares estimates of local second-order ARX models with a two-sample delay. Their responses are compared with those of a NARX network with input and output delays and ten hidden neurons. Finally, the local models are converted to state-space form and combined in a predictive controller. The simulation tracks a first-order reference with stepped setpoints, an 80-sample prediction horizon and a control input limited to 0-1.3.</p>
+  - heading: Results and limitations
+    html: '<p>The figures show qualitative simulated responses of the models and controller, not measurements from a real aerial crane. No aggregate error metric is reported: the aim is to learn modelling and control methods, not to deploy them.</p>'
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Identify system dynamics from designed excitation signals.</li><li>Develop local and neuro-fuzzy models of a nonlinear system.</li><li>Derive state-space representations and evaluate predictive control in simulation.</li><li>Assess and compare model performance using simulated responses.</li><li>Apply a structured modelling and control workflow to an aerial system.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>System identification:</strong> PRBS and step signals, ARX/NARX models, weighted least squares.</li><li><strong>Fuzzy modelling:</strong> Gustafson-Kessel clustering, neuro-fuzzy models.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/helicrane-response.webp
+      width: 1366
+      height: 645
+      alt: Controller response to stepped references.
+      caption: Qualitative step-response tracking.
+    - src: assets/projects/helicrane-chirp-detail.webp
+      width: 1366
+      height: 645
+      alt: Controller response to a chirp reference.
+      caption: Response to a chirp reference.
+    - src: assets/projects/helicrane-clustering-detail.webp
+      width: 570
+      height: 422
+      alt: Operating regions identified by Gustafson-Kessel clustering.
+      caption: Clustering of operating regions.
+    links:
+    - label: Source code, figures and resources
+      url: https://github.com/mlmdc/NL_fuzzy_modeling_controling
+- type: Software engineering · Object-oriented programming · Team Git & CI/CD
+  title: Reignib
+  summary: A student software project to develop a narrative card game while applying object-oriented programming and collaborative development practices.
+  image:
+    src: assets/icons/reignib_icon.webp
+    width: 1200
+    height: 900
+    alt: Illustration from the Reignib game
+  repo: https://github.com/mlmdc/S6_CPO_Game
+  sections:
+  - heading: Goals and scope
+    html: <p>Inspired by Nerial's <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a>, this student project applies object-oriented Python to a complete software-development project. The game provides a practical setting for planning work, collaborating on code and using version control and continuous integration.</p>
+  - heading: Approach and technical choices
+    html: <p>The game is written in <strong>Python</strong>, with <a href="https://pyglet.org/" target="_blank" rel="noopener noreferrer">Pyglet</a> for graphics and input. Its object-oriented architecture separates cards, menus, statistics and narrative or technical events into dedicated classes. Card data and effects are stored in CSV files; Git and GitLab CI/CD support version control and integration throughout development.</p>
+  - heading: Results and limitations
+    html: <p>The result is a playable prototype featuring player choices, status indicators, menus, audio and local save files. The project focuses on applying software-engineering and project-management practices rather than delivering a commercial game.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Design and structure an application using object-oriented principles.</li><li>Plan software development and coordinate contributions within a team.</li><li>Structure application data and integrate it into the software.</li><li>Establish an integration and delivery workflow.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Programming:</strong> Python.</li><li><strong>Version control and CI/CD:</strong> Git, GitLab CI/CD.</li><li><strong>Data:</strong> CSV files.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/reignib.webp
+      width: 1400
+      height: 788
+      alt: Urban landscape from the world of Reignib.
+      caption: The game's visual world.
+    - src: assets/projects/reignib-character-detail.webp
+      width: 512
+      height: 512
+      alt: Illustrated portrait of a Reignib character.
+      caption: A character from the game.
+    links:
+    - label: UML design document
+      url: https://github.com/mlmdc/S6_CPO_Game/blob/main/UML/REIGNIB_presentation.pdf
+    - label: Source code and resources
+      url: https://github.com/mlmdc/S6_CPO_Game
+- type: Supervised learning · Metaheuristic optimisation · Proof of work
+  title: Breast-cancer classification with PSO and neural networks
+  summary: 'Proof of work: implementing and comparing two classification methods, particle swarm optimisation and a neural network, on breast-cancer data. A methods exercise rather than a finished project.'
+  image:
+    src: assets/icons/pso_nn_icons.webp
+    width: 560
+    height: 420
+    alt: PSO classification compared with reference labels
+  repo: https://github.com/mlmdc/PSO_NN_bc
+  sections:
+  - heading: Goals and scope
+    html: '<p>This educational study uses 569 samples and 30 cell measurements from the Wisconsin Diagnostic Breast Cancer (WDBC) dataset, labelled benign or malignant. It compares <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">particle swarm optimisation</a> with <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">feedforward neural networks</a> for binary classification. This is a <strong>proof of work</strong>: it demonstrates the method (data preparation, training, cross-validation, comparison) rather than delivering a finished classifier. It is not a clinical diagnostic tool.</p>'
+  - heading: Approach and technical choices
+    html: <p><em>MATLAB</em> scripts compare a feedforward neural network trained by backpropagation with a linear classifier whose weights are optimised using particle swarm optimisation (PSO). The data are divided into subsets for <strong>cross-validation</strong>, and the comparison reports the best validation result. Outputs are mapped to class codes 2 (malignant) and 4 (benign) using a threshold of 3. Inputs are used at their original scale, without normalisation. The report also describes a nonlinear-activation network experiment that is not reproduced in the versioned script. Because the same 569 samples are used for training or model selection, the results are not an independent evaluation.</p>
+  - heading: Results and limitations
+    html: <p>The report gives accuracies of 99.12% for the nonlinear feedforward network and 97.53% for the PSO linear classifier. These scores are computed on the data used for training, so they validate the implementation of the methods, not their ability to generalise. Turning this into a finished project would require an independent test set, input normalisation and reproducing every experiment in the versioned script.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Implement and compare supervised classifiers using multidimensional data.</li><li>Evaluate classification performance and analyse model errors.</li><li>Optimise classifier parameters and assess alternative learning approaches.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Models and optimisation:</strong> feedforward neural network, particle swarm, linear classifier.</li><li><strong>Data and evaluation:</strong> WDBC dataset, cross-validation, confusion matrices.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/pso-sorted-arrays.webp
+      width: 570
+      height: 422
+      alt: PSO classifier and neural-network outputs on sorted samples.
+      caption: Model outputs across the sorted samples.
+    - src: assets/projects/pso-classification.webp
+      width: 570
+      height: 422
+      alt: PSO classification output compared with reference labels.
+      caption: PSO predictions for a subset of samples.
+    - src: assets/projects/pso-confusion-detail.webp
+      width: 550
+      height: 418
+      alt: Neural-network confusion matrix.
+      caption: Example confusion matrix for the neural network.
+    note: The figures shown come from an earlier version of the project.
+    links:
+    - label: Project report (PDF)
+      url: https://github.com/mlmdc/PSO_NN_bc/blob/main/VAJA4.pdf
+    - label: Source code and results
+      url: https://github.com/mlmdc/PSO_NN_bc
+- type: System identification · Multivariate regression (PCA/PCR) · Data preprocessing
+  title: System identification using least squares, PCA and PCR
+  summary: A comparison of least squares, PCA and PCR for identifying a chemical-process model, and of how data preparation affects the results.
+  image:
+    src: assets/icons/LSE_PCA_icon.webp
+    width: 570
+    height: 422
+    alt: Comparison of least-squares and PCA predictions
+  repo: https://github.com/mlmdc/PCA_PCR_model_identification
+  sections:
+  - heading: Goals and scope
+    html: <p>The project examines how data preparation affects <a href="https://en.wikipedia.org/wiki/Least_squares" target="_blank" rel="noopener noreferrer">least-squares estimation (LSE)</a> of a chemical process. It compares raw-data least squares with <a href="https://fr.wikipedia.org/wiki/Analyse_en_composantes_principales" target="_blank" rel="noopener noreferrer">principal component analysis (PCA)</a> and <a href="https://en.wikipedia.org/wiki/Principal_component_regression" target="_blank" rel="noopener noreferrer">principal component regression (PCR)</a>. <em>MATLAB</em> scripts estimate I_EFF from A_FLOW, T_H2O and C_ACID, examining the effects of scaling and correlation on model parameters and predictions.</p>
+  - heading: Approach and technical choices
+    html: <p>The scripts compare estimation results using <strong>normalisation</strong> methods including <a href="https://en.wikipedia.org/wiki/Feature_scaling" target="_blank" rel="noopener noreferrer">min-max scaling</a> and <a href="https://fr.wikipedia.org/wiki/Score_z" target="_blank" rel="noopener noreferrer">z-score standardisation</a>. The number of principal components is selected to explain 95% of the cumulative variance. A separate PCR experiment introduces a correlated synthetic input to examine changes in the estimated coefficients; the script also includes seven-fold cross-validation.</p>
+  - heading: Results and limitations
+    html: <p>The figures show fitted curves, prediction errors and coefficient changes for 21 observations across the scaling and correlation experiments. Results from the collinearity experiment may vary between runs.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Develop and compare regression models using experimental data.</li><li>Assess collinearity and select an appropriate representation of the variables.</li><li>Prepare data and evaluate model performance while accounting for methodological limitations.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Regression:</strong> least squares, PCA, PCR.</li><li><strong>Preprocessing and evaluation:</strong> min-max scaling, z-score standardisation, seven-fold cross-validation.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/pca-lse-standardizations.webp
+      width: 550
+      height: 418
+      alt: Original and min-max- and z-score-standardised LSE outputs compared.
+      caption: Effect of standardisation methods on LSE outputs.
+    - src: assets/projects/pca-regression.webp
+      width: 570
+      height: 422
+      alt: Least-squares and PCA predictions on standardised data.
+      caption: Fits on standardised data.
+    - src: assets/projects/pca-error-detail.webp
+      width: 570
+      height: 422
+      alt: Error comparison between LSE and PCA models.
+      caption: Error comparison between two models.
+    links:
+    - label: Scripts, data and additional figures
+      url: https://github.com/mlmdc/PCA_PCR_model_identification
+- type: Localisation · Nonlinear estimation · Numerical optimisation
+  title: Position estimation using gradient-based methods
+  summary: A comparison of nonlinear least-squares methods for estimating position from noisy distance measurements.
+  image:
+    src: assets/icons/nl_triang_icon.webp
+    width: 560
+    height: 420
+    alt: Measurement circles and a position-estimation trajectory
+  repo: https://github.com/mlmdc/LM_triangulation
+  sections:
+  - heading: Goals and scope
+    html: <p>Given the coordinates of three reference stations and their noisy distance measurements to a phone, the task is to estimate the phone's position. Because measurement noise may prevent the three distance circles from intersecting at a single point, the position is estimated using <strong>Gauss-Newton</strong>, <strong>Levenberg-Marquardt</strong> and damped variants.</p>
+  - heading: Approach and technical choices
+    html: <p>The <em>MATLAB</em> script calculates predicted distances, residuals and the distance Jacobian, then compares Gauss-Newton, Levenberg-Marquardt (LM) and weighted LM (WLM). Gauss-Newton provides an undamped baseline; LM damps the updates, while WLM weights each station's measurement using its estimated variance. Three compiled <em>MATLAB</em> functions generate noisy measurements at each iteration.</p>
+  - heading: Results and limitations
+    html: <p>The supplied measurements are used in the residual and Jacobian calculations. The figures show the distance circles and position-estimation trajectories for the compared methods, allowing the methods' position estimates to be compared on the project dataset.</p>
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Formulate and solve a position-estimation problem from distance measurements.</li><li>Assess estimate quality using residuals and model sensitivity.</li><li>Compare iterative optimisation methods and account for measurement uncertainty.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Numerical estimation:</strong> nonlinear least squares, Gauss-Newton, Levenberg-Marquardt.</li><li><strong>Measurements and weighting:</strong> residuals, distance Jacobian, estimated variance.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/triangulation.webp
+      width: 550
+      height: 418
+      alt: Distance circles and position trajectory estimated using WLM.
+      caption: Position estimate and distance measurements using WLM.
+    - src: assets/projects/triangulation-wlm-gradient.webp
+      width: 570
+      height: 422
+      alt: Gradient of each WLM parameter over 5,000 iterations.
+      caption: WLM parameter gradients over 5,000 iterations.
+    - src: assets/projects/triangulation-lm-parameter-errors.webp
+      width: 570
+      height: 422
+      alt: Error for each LM parameter across iterations.
+      caption: LM parameter errors across iterations.
+    - src: assets/projects/triangulation-error-history.webp
+      width: 570
+      height: 422
+      alt: Error evolution over 5,000 iterations.
+      caption: Error evolution over 5,000 iterations.
+    links:
+    - label: Project report (PDF)
+      url: https://github.com/mlmdc/LM_triangulation/blob/main/Report.pdf
+    - label: Source code and figures
+      url: https://github.com/mlmdc/LM_triangulation
+experience:
+- date: September 2025 - March 2026
+  title: Robotics engineer intern
+  organization: Ifremer · Submersibles Unit
+  brands_class: ''
+  logos:
+  - src: assets/companies/ifremer.webp
+    width: 600
+    height: 205
+    alt: Ifremer logo
+  highlights:
+  - Technical study and state-of-the-art review for the modernization of the Nautile.
+  - Kinematic and dynamic modeling of multi-axis manipulators and performance characterization in Python/MATLAB.
+  - Development of a real-time robotics simulation environment for the Nautile and robotic arms under ROS2.
+  - Design and development of algorithms for estimation, control, and piloting of manipulator arms on the Nautile.
+  sections:
+  - heading: Context
+    html: <p>Following the adoption in 2023 of an amendment introduced by Senator Philippe Folliot during work on the 2024-2030 Military Programming Law, the French Navy joined Ifremer in continuing to operate the Nautile until at least 2030. In January 2024, Ifremer announced a multi-stage modernisation programme to extend the submersible’s operations beyond 2035. This internship contributed to the programme’s preliminary study.</p>
+  - heading: Actions
+    html: <ul><li>Literature review and 2026 status assessment of the Nautile:<ul><li>Reviewed the submersible's hydraulic and electrical power systems;</li><li>Mapped operational piloting experience and teleoperation practices;</li><li>Prepared internal studies documenting the Nautile's capabilities;</li><li>Reviewed the state of the art and tracked developments in underwater robotics, particularly teleoperation;</li><li>Assessed underwater vehicles worldwide from technical and operational perspectives;</li><li>Studied and tested potential components for the French Oceanographic Fleet, including encoders, valves and algorithms.</li></ul></li><li>Modelling, estimation and real-time simulation in a marine environment:<ul><li>Created models in Autodesk Inventor and Blender;</li><li>Set up and extended the specialist Stonefish simulation environment using ROS 2, XML, C++ and Docker;</li><li>Developed operational scenarios for the Nautile and its manipulator arms;</li><li>Developed an intermediate controller linking ROS 2, Python and MATLAB;</li><li>Developed pose-estimation and control algorithms for the manipulator arms.</li></ul></li><li>Manipulator-arm modelling and performance analysis:<ul><li>Modelled and analysed manipulator-arm kinematics and dynamics in defined scenarios;</li><li>Identified performance metrics to support objective comparisons between arms;</li><li>Simulated constrained workspaces and manipulator operations;</li><li>Developed simulation tools and scenarios in Python and ROS 2.</li></ul></li></ul>
+  - heading: Results
+    html: <ul><li>Completed a state-of-the-art review and status assessment of the Nautile for the preliminary modernisation study.</li><li>Evaluated components for potential integration into French Oceanographic Fleet vehicles.</li><li>Built and used a Nautile model in real-time simulation for testing and development.</li><li>Compiled a dataset to support the comparison and selection of new manipulator arms.</li></ul>
+  - heading: Technical environment
+    html: <p><strong>Development:</strong> ROS 2, Docker, Stonefish, C++, Python, MATLAB.<strong>Tools:</strong> STM32CubeIDE, Git, GitLab, Autodesk Inventor, Blender.<strong>Methods:</strong> robotics, data analysis and real-time simulation.</p>
+  - heading: About Ifremer
+    html: <p>Ifremer is a French public industrial and commercial establishment, overseen by the ministries responsible for ecological transition and higher education and research. Based in Toulon, its Submersibles Unit develops and maintains underwater intervention, reconnaissance and surveillance systems and methods for operational and exploratory purposes.</p>
+  figures:
+  - src: assets/experience/nautile-front.webp
+    width: 925
+    height: 946
+    alt: Front view of the Nautile submarine 3D model and equipment.
+    caption: Nautile 3D model, front view.
+  - src: assets/experience/nautile-side-view.webp
+    width: 1331
+    height: 672
+    alt: Left-side view of the Nautile submarine.
+    caption: Nautile, left-side view.
+  - src: assets/experience/ifremer-toulon-base.webp
+    width: 1030
+    height: 685
+    alt: View of Ifremer's Toulon base.
+    caption: Ifremer's Toulon base. Photo © Ifremer / Michel Gouillou.
+- date: September 2024 - February 2025
+  title: Assistant engineer intern
+  organization: Centrale Nantes · GeM Laboratory
+  brands_class: ''
+  logos:
+  - src: assets/companies/centrale-nantes-gem.webp
+    width: 600
+    height: 214
+    alt: Centrale Nantes and GeM Laboratory logos
+  highlights:
+  - 'Designed a real-time monitoring system for metal additive manufacturing: multi-sensor acquisition, processing and data fusion in Python and C++.'
+  - Modelled and simulated sensors in Python and MATLAB for their characterisation, correction and calibration.
+  sections:
+  - heading: Context
+    html: <p>This internship at Centrale Nantes, within the GeM laboratory, focused on monitoring WAAM (Wire Arc Additive Manufacturing). The objective was to develop measurement tools—including thermal cameras and profile sensors—a data-processing platform and algorithms to support process optimisation. The work formed part of the Additive4Rail project, in collaboration with SNCF, VLM Robotics and other partners.</p>
+  - heading: Actions
+    html: <ul><li>Development of a digital process-to-PC gateway:<ul><li>Software development of a Python ↔ Siemens communication client;</li><li>Meetings and collaboration with VLM Robotics to track development of the communication client;</li><li>Integration of monitoring sensors (thermal cameras, profile sensors and multimeters);</li><li>Development of data-fusion and synchronisation algorithms for the different sensors;</li><li>Development and integration of a user interface (HMI);</li><li>Setup of an integration, verification and validation (IVV) cycle with researchers;</li><li>Implementation of a GitLab CI/CD approach for the software.</li></ul></li><li>Development of thermal-camera software:<ul><li>Design of a modular service built around the manufacturer's SDK;</li><li>Parallelisation of communications and data processing;</li><li>Asynchronous, multi-camera handling to simplify use.</li></ul></li><li>Development of software for the Keyence LJ-V7200 profile sensor:<ul><li>Use of the Keyence SDK to integrate the sensor into the data pipeline;</li><li>Parallelisation of processes;</li><li>Real-time and post-processing filtering of acquired profiles;</li><li>Algorithms to extract dimensions, profile and other information from measured profiles;</li><li>3D reconstruction algorithm from cross-sectional planes.</li></ul></li><li>Development of a thermal-measurement correction algorithm:<ul><li>Research and development of a correction algorithm for thermal-camera measurements;</li><li>Development of a fast version for real-time computation;</li><li>Design of experiments to obtain reference data;</li><li>Integration into the platform's real-time measurement pipeline;</li><li>Validation of algorithms under real-world conditions.</li></ul></li><li>Proofs of concept:<ul><li>Complete profile measurements using data fusion from multiple sensors;</li><li>Real-time corrected measurements across multiple materials.</li></ul></li></ul>
+  - heading: Results
+    html: <ul><li>Delivered a functional, maintainable real-time platform integrating the monitoring sensors.</li><li>Reduced thermal-camera measurement error from 40% to below 0.1%.</li><li>Enabled real-time generation of 3D profiles.</li><li>Demonstrated proof-of-concept workflows for future development.</li></ul>
+  - heading: Technical environment
+    html: <p><strong>Methods:</strong> additive manufacturing, WAAM and GitLab CI/CD.<strong>Equipment and tools:</strong> Keyence LJ-V7200 profile sensor, thermal cameras and GitLab.<strong>Processes:</strong> real-time data processing and sensor fusion.<strong>Languages and development tools:</strong> Git, Python and C++.</p>
+  - heading: About the GeM laboratory
+    html: <p>GeM, the Research Institute in Civil and Mechanical Engineering, is a joint laboratory of Centrale Nantes, Nantes Université and CNRS. Its research combines experimental work, modelling and numerical simulation in mechanics, materials and structures, spanning manufacturing processes, durability and structural behaviour, with applications across industry.</p>
+  figures:
+  - src: assets/experience/waam-process.webp
+    width: 1600
+    height: 1008
+    alt: Diagram of the WAAM wire-arc additive manufacturing process.
+    caption: 'WAAM metal deposition process. Diagram: Rodrigues et al., Materials, 2019 (CC BY 4.0).'
+  - src: assets/experience/robotic-welding-cell.webp
+    width: 500
+    height: 750
+    alt: Robotic metal additive-manufacturing cell in the laboratory.
+    caption: Experimental additive-manufacturing cell.
+  - src: assets/experience/thermal-welding-frame.webp
+    width: 360
+    height: 640
+    alt: Thermal image of the melt pool during metal deposition.
+    caption: Thermal image of the deposition process.
+  - src: assets/experience/monitoring-architecture.webp
+    width: 903
+    height: 314
+    alt: Diagram of monitoring and multi-sensor acquisition for the robotic cell.
+    caption: Multi-sensor monitoring architecture.
+- date: July-August 2022 and 2024
+  title: Brewery operator
+  organization: Brasserie de Bretagne & Brasserie Poem
+  brands_class: experience-brands--compact
+  logos:
+  - src: assets/companies/brasserie-de-bretagne.webp
+    width: 300
+    height: 300
+    alt: Brasserie de Bretagne logo
+  highlights:
+  - Beer production, quality control, packaging and direct sales.
+  sections:
+  - heading: Context
+    html: <p>Seasonal work at two craft breweries—Brasserie Poem in Brest and Brasserie de Bretagne in Concarneau—in 2022 and 2024. Responsibilities covered batch preparation and brewing, bottling and kegging, cleaning production equipment and areas, and customer service.</p>
+  - heading: Actions
+    html: <ul><li>Served retail customers:<ul><li>Prepared custom gift packs;</li><li>Provided bar service;</li><li>Advised and served individual customers.</li></ul></li><li>Packaged beer:<ul><li>Cleaned, sanitised and filled bottles and kegs;</li><li>Labelled products and replenished stock;</li><li>Supported stock and production management.</li></ul></li><li>Prepared and brewed batches:<ul><li>Managed ingredient stock and prepared materials;</li><li>Brewed a range of wort recipes;</li><li>Transferred wort to tanks.</li></ul></li><li>Maintained clean production areas:<ul><li>Cleaned tanks, vessels and work areas in accordance with HACCP procedures;</li><li>Maintained equipment to support safe, reliable operation.</li></ul></li></ul>
+  - heading: Results
+    html: <ul><li>Contributed to the production of several dozen batches.</li><li>Carried out HACCP-compliant cleaning with no loss of product.</li><li>Handled approximately one hundred customer transactions.</li></ul>
+  - heading: Technical environment
+    html: <p>Brewing, beverage packaging, quality control, HACCP and retail service.</p>
+  figures:
+  - src: assets/companies/brasserie-de-bretagne.webp
+    width: 300
+    height: 300
+    alt: Brasserie de Bretagne logo.
+    caption: Brasserie de Bretagne.

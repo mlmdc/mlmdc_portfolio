@@ -1,0 +1,404 @@
+{%- assign ui = site.data[page.lang].ui -%}
+{%- assign projects = site.data[page.lang].projects -%}
+{%- assign experience = site.data[page.lang].experience -%}
+{%- assign url_en = '/' | relative_url -%}
+{%- assign url_fr = '/fr/' | relative_url -%}
+<!doctype html>
+<html lang="{{ ui.html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ ui.title }}</title>
+  <meta name="description" content="{{ ui.description | escape }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <meta name="theme-color" content="#f5f3ef">
+  {%- if site.google_site_verification and site.google_site_verification != "" %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {%- endif %}
+
+  <!-- One page per language: tell search engines they are translations of each other -->
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="fr" href="{{ '/fr/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+
+  <!-- Link previews (LinkedIn, Slack, e-mail clients…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.author.name }}">
+  <meta property="og:title" content="{{ site.author.name }} · {{ ui.job_title | escape }}">
+  <meta property="og:description" content="{{ ui.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="{{ ui.locale }}">
+  {%- if page.lang == 'en' %}
+  <meta property="og:locale:alternate" content="fr_FR">
+  {%- else %}
+  <meta property="og:locale:alternate" content="en_GB">
+  {%- endif %}
+  <meta property="og:image" content="{{ ui.og_image | absolute_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ ui.og_image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.author.name }} · {{ ui.job_title | escape }}">
+  <meta name="twitter:description" content="{{ ui.description | escape }}">
+  <meta name="twitter:image" content="{{ ui.og_image | absolute_url }}">
+
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+
+  <script>
+    /* Language selection: show French to readers whose browser is in French or who are in a
+       French-speaking country; English otherwise. An explicit choice (flag click or ?lang=)
+       is remembered and always wins. Crawlers are never redirected. */
+    (function () {
+      var current = "{{ page.lang }}";
+      var urls = { en: "{{ url_en }}", fr: "{{ url_fr }}" };
+      var legacyHashes = { "#accueil": "#home", "#projets": "#projects" };
+      var hash = legacyHashes[window.location.hash] || window.location.hash;
+      var frRegions = /^(FR|BE|CH|LU|MC|RE|GP|MQ|GF|YT|NC|PF|PM|BL|MF|WF|SN|CI|ML|BF|NE|TG|BJ|GN|CM|GA|CG|CD|CF|TD|MG|DJ|KM|BI|HT)$/;
+      var frTimeZones = ["Europe/Paris", "Europe/Brussels", "Europe/Luxembourg", "Europe/Monaco", "Europe/Zurich",
+        "Indian/Reunion", "Indian/Mayotte", "America/Guadeloupe", "America/Martinique", "America/Cayenne",
+        "America/Miquelon", "America/St_Barthelemy", "America/Marigot", "Pacific/Noumea", "Pacific/Tahiti",
+        "Pacific/Marquesas", "Pacific/Gambier", "Pacific/Wallis", "Africa/Dakar", "Africa/Abidjan", "Africa/Bamako",
+        "Africa/Ouagadougou", "Africa/Niamey", "Africa/Lome", "Africa/Porto-Novo", "Africa/Conakry", "Africa/Douala",
+        "Africa/Libreville", "Africa/Brazzaville", "Africa/Kinshasa", "Africa/Lubumbashi", "Africa/Bangui",
+        "Africa/Ndjamena", "Indian/Antananarivo", "Africa/Djibouti", "Indian/Comoro", "Africa/Bujumbura",
+        "America/Port-au-Prince"];
+
+      function readStored() {
+        try { return window.localStorage.getItem("portfolio-lang"); } catch (error) { return null; }
+      }
+      function store(value) {
+        try { window.localStorage.setItem("portfolio-lang", value); } catch (error) { /* private mode */ }
+      }
+      function prefersFrench() {
+        var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        if (/^fr(-|$)/i.test(languages[0] || "")) return true;
+        for (var i = 0; i < languages.length; i++) {
+          var parts = String(languages[i]).split("-");
+          for (var j = 1; j < parts.length; j++) {
+            if (frRegions.test(parts[j])) return true;
+          }
+        }
+        try {
+          return frTimeZones.indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone) !== -1;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      var requested = new URLSearchParams(window.location.search).get("lang");
+      var target = null;
+      if (requested === "en" || requested === "fr") {
+        store(requested);
+        target = requested;
+      } else if (!/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) {
+        var saved = readStored();
+        target = saved === "en" || saved === "fr" ? saved : (prefersFrench() ? "fr" : "en");
+      }
+
+      if (target && target !== current) {
+        window.location.replace(urls[target] + hash);
+        return;
+      }
+      if (requested || hash !== window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + hash);
+      }
+    })();
+
+    /* Theme: apply the saved or system theme before the page is painted */
+    (() => {
+      const root = document.documentElement;
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+      let preference = "system";
+      try {
+        const savedPreference = window.localStorage.getItem("portfolio-theme");
+        if (savedPreference === "light" || savedPreference === "dark") preference = savedPreference;
+      } catch (error) {
+        /* storage unavailable */
+      }
+      root.dataset.themePreference = preference;
+      root.dataset.theme = preference === "system" ? (systemTheme.matches ? "dark" : "light") : preference;
+      document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#151a18" : "#f5f3ef";
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ site.author.name | jsonify }},
+      "jobTitle": {{ ui.job_title | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "email": {{ site.author.email | prepend: "mailto:" | jsonify }},
+      "sameAs": [{{ site.author.linkedin | jsonify }}, {{ site.author.github | jsonify }}],
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bretagne INP - ENIB" },
+      "knowsLanguage": ["fr", "en"]
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <a class="wordmark" href="#home">{{ site.author.name }}</a>
+        <nav class="language-switch" aria-label="{{ ui.lang_aria }}">
+          <a href="{{ url_fr }}" hreflang="fr" lang="fr" data-lang="fr" aria-label="{{ ui.lang_names.fr }}" title="{{ ui.lang_names.fr }}"{% if page.lang == 'fr' %} aria-current="page"{% endif %}>
+            <svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+              <rect width="8" height="16" fill="#0055a4"/>
+              <rect x="8" width="8" height="16" fill="#fff"/>
+              <rect x="16" width="8" height="16" fill="#ef4135"/>
+            </svg>
+            <span>FR</span>
+          </a>
+          <a href="{{ url_en }}" hreflang="en" lang="en" data-lang="en" aria-label="{{ ui.lang_names.en }}" title="{{ ui.lang_names.en }}"{% if page.lang == 'en' %} aria-current="page"{% endif %}>
+            <svg class="language-flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="m0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/>
+              <path d="m0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="2.5"/>
+              <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+              <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
+            </svg>
+            <span>EN</span>
+          </a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <nav aria-label="{{ ui.nav_aria }}">
+          <a class="nav-link" href="#projects">{{ ui.nav[0] }}</a>
+          <a class="nav-link" href="#experience">{{ ui.nav[1] }}</a>
+          <a class="nav-link" href="#contact">{{ ui.nav[2] }}</a>
+        </nav>
+        <a class="cv-link" href="{{ ui.cv_file | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.cv_aria }}">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 1.75h6l4 4v12.5H5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M11 1.75v4h4M7.2 10.4h5.6M7.2 13.2h5.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M7.2 16.1h3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          {{ ui.cv_label }}
+        </a>
+        <label class="theme-toggle">
+          <input id="theme-switch" type="checkbox" role="switch" aria-label="{{ ui.theme_aria }}">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb">
+              <svg class="theme-toggle-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3.5"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+              </svg>
+              <svg class="theme-toggle-moon" viewBox="0 0 24 24">
+                <path d="M9.37 5.51A7.5 7.5 0 0 0 18.49 14.63 7.5 7.5 0 1 1 9.37 5.51Z"/>
+              </svg>
+            </span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="intro-title">
+        <div class="hero-content reveal">
+          <p class="eyebrow">{{ ui.eyebrow }}</p>
+          <h1 id="intro-title">Maël<br><span>Madec</span></h1>
+          <p class="hero-subtitle"><span id="dynamic-interest" aria-live="polite">{{ ui.interest }}</span></p>
+          <p class="hero-copy">{{ ui.hero_copy }}</p>
+          <div class="hero-actions">
+            <a class="hero-button" href="#projects">{{ ui.cta_projects }} <span aria-hidden="true">↓</span></a>
+            <a class="hero-button hero-button--secondary" href="#contact">{{ ui.cta_contact }} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">{{ ui.projects_title }}</h2>
+        </div>
+
+        <div class="project-list">
+          {%- for project in projects %}
+          {%- assign delay = forloop.index0 | modulo: 4 %}
+          <article class="project-card reveal{% if delay > 0 %} reveal-delay-{{ delay }}{% endif %}">
+            <div class="project-card-header">
+              <div class="project-visual"><img decoding="async" loading="lazy" width="{{ project.image.width }}" height="{{ project.image.height }}" src="{{ project.image.src | relative_url }}" alt="{{ project.image.alt | escape }}"></div>
+              <div class="project-summary">
+                <span class="project-type">{{ project.type | escape }}</span>
+                <h3>{{ project.title | escape }}</h3>
+                <p>{{ project.summary }}</p>
+                <div class="project-actions">
+                  <button class="see-more" type="button" aria-expanded="false">{{ ui.more_details }} <span aria-hidden="true">↓</span></button>
+                  <a class="project-link project-link--summary" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ ui.view_project }} <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="project-details">
+              {%- for section in project.sections %}
+              <section class="detail-section" aria-label="{{ section.heading | escape }}">
+                <h4>{{ section.heading }}</h4>
+                {{ section.html }}
+              </section>
+              {%- endfor %}
+              <section class="detail-section" aria-label="{{ project.resources.heading | escape }}">
+                <h4>{{ project.resources.heading }}</h4>
+                <div class="project-gallery">
+                  {%- for figure in project.resources.figures %}
+                  <figure>
+                    <img decoding="async" loading="lazy" width="{{ figure.width }}" height="{{ figure.height }}" src="{{ figure.src | relative_url }}" alt="{{ figure.alt | escape }}">
+                    <figcaption>{{ figure.caption | escape }}</figcaption>
+                  </figure>
+                  {%- endfor %}
+                </div>
+                {%- if project.resources.note %}
+                <p>{{ project.resources.note }}</p>
+                {%- endif %}
+                {%- for link in project.resources.links %}
+                <a class="project-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+                {%- endfor %}
+              </section>
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+
+      <section class="experience" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <h2 id="experience-title">{{ ui.experience_title }}</h2>
+        </div>
+
+        <div class="experience-list">
+          {%- for job in experience %}
+          {%- assign delay = forloop.index0 | modulo: 4 %}
+          <article class="experience-card reveal{% if delay > 0 %} reveal-delay-{{ delay }}{% endif %}">
+            <div class="experience-header">
+              <div class="experience-heading">
+                <p class="experience-date">{{ job.date }}</p>
+                <h3>{{ job.title | escape }}</h3>
+                <p class="experience-organization">{{ job.organization | escape }}</p>
+              </div>
+              <div class="experience-brands{% if job.brands_class != '' %} {{ job.brands_class }}{% endif %}">
+                {%- for logo in job.logos %}
+                <img decoding="async" loading="lazy" width="{{ logo.width }}" height="{{ logo.height }}" src="{{ logo.src | relative_url }}" alt="{{ logo.alt | escape }}">
+                {%- endfor %}
+              </div>
+            </div>
+            <ul class="experience-highlights">
+              {%- for highlight in job.highlights %}
+              <li>{{ highlight }}</li>
+              {%- endfor %}
+            </ul>
+            <div class="experience-actions">
+              <button class="see-more experience-toggle" type="button" aria-expanded="false">{{ ui.more_details }} <span aria-hidden="true">↓</span></button>
+            </div>
+            <div class="experience-details" hidden>
+              <div class="experience-narrative">
+                {%- for section in job.sections %}
+                <section>
+                  <h4>{{ section.heading }}</h4>
+                  {{ section.html }}
+                </section>
+                {%- endfor %}
+              </div>
+              <div class="project-gallery">
+                {%- for figure in job.figures %}
+                <figure>
+                  <img decoding="async" loading="lazy" width="{{ figure.width }}" height="{{ figure.height }}" src="{{ figure.src | relative_url }}" alt="{{ figure.alt | escape }}">
+                  <figcaption>{{ figure.caption | escape }}</figcaption>
+                </figure>
+                {%- endfor %}
+              </div>
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </section>
+
+      <section class="contact reveal" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner">
+          <div class="contact-intro">
+            <h2 id="contact-title">{{ ui.contact_title }}</h2>
+            <p>{{ ui.contact_intro }}</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link contact-link--email" href="mailto:{{ site.author.email }}">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 5.5h18v13H3v-13Zm0 1 9 7 9-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="contact-link-copy">
+                <span class="contact-link-label contact-link-label--email">{{ ui.email_label }}</span>
+                <span class="contact-link-value">{{ site.author.email }}</span>
+              </span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.5h3.8V21H3.3V9.5Zm6.2 0h3.6v1.6h.1c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.5 4.5 5.7V21h-3.8v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9.5V9.5Z"/>
+              </svg>
+              <span class="contact-link-copy">
+                <span class="contact-link-label">LinkedIn</span>
+                <span class="contact-link-value">{{ site.author.linkedin | remove: "https://www." }}</span>
+              </span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-link" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 19c-4.2 1.2-4.2-2.1-5.9-2.5M15 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.2S17.3 2.5 15 4a12 12 0 0 0-6 0C6.7 2.5 5.7 2.8 5.7 2.8A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.6c0 4.7 2.8 5.7 5.5 6A2.8 2.8 0 0 0 9 17.8V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="contact-link-copy">
+                <span class="contact-link-label">GitHub</span>
+                <span class="contact-link-value">{{ site.author.github | remove: "https://" }}</span>
+              </span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-bottom">
+        <p>© <span id="year">{{ site.time | date: "%Y" }}</span> {{ site.author.name }}</p>
+        <p>{{ ui.license_text }} <a href="{{ '/LICENSE' | relative_url }}">MIT</a>. <a href="#legal-notice" id="legal-notice-link">{{ ui.legal_link }}</a></p>
+      </div>
+    </footer>
+  </div>
+  {%- if site.goatcounter %}
+  <img class="goatcounter-pixel" src="https://{{ site.goatcounter }}.goatcounter.com/count?p=/portfolio_{{ page.lang }}" width="1" height="1" alt="" aria-hidden="true">
+  {%- endif %}
+  <dialog class="legal-notice" id="legal-notice" aria-labelledby="legal-notice-title">
+    <form method="dialog">
+      <button class="legal-notice-close">{{ ui.close }}</button>
+    </form>
+    <h2 id="legal-notice-title">{{ ui.legal_title }}</h2>
+    {%- for item in ui.legal %}
+    <p><strong>{{ item.label }}</strong> {{ item.html }}</p>
+    {%- endfor %}
+  </dialog>
+  <dialog class="image-lightbox" aria-label="{{ ui.lightbox_aria }}">
+    <form method="dialog">
+      <button class="image-lightbox-close" aria-label="{{ ui.lightbox_close_aria }}">{{ ui.close }}</button>
+    </form>
+    <button class="image-lightbox-navigation image-lightbox-navigation--previous" type="button" aria-label="{{ ui.prev_image }}">‹</button>
+    <button class="image-lightbox-navigation image-lightbox-navigation--next" type="button" aria-label="{{ ui.next_image }}">›</button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+  <script>
+    window.PORTFOLIO_UI = {
+      more_details: {{ ui.more_details | jsonify }},
+      less_details: {{ ui.less_details | jsonify }},
+      gallery_of: {{ ui.gallery_of | jsonify }},
+      images_of: {{ ui.images_of | jsonify }},
+      scroll_left: {{ ui.scroll_left | jsonify }},
+      scroll_right: {{ ui.scroll_right | jsonify }},
+      enlarge_image: {{ ui.enlarge_image | jsonify }},
+      show_details: {{ ui.show_details | jsonify }},
+      interests: {{ ui.interests | jsonify }}
+    };
+  </script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>
