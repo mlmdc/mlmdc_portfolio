@@ -78,11 +78,11 @@ projects:
   repo: https://github.com/mlmdc/UR_tangram_control
   sections:
   - heading: Problématique et objectifs
-    html: <p>Le projet vise à relier une disposition dessinée des sept pièces de Tangram à une réalisation de cette disposition par un bras <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">robot UR5e</a>. Seuls le programme de <strong>reconnaissance par caméra</strong> et la <strong>calibration du repère</strong> ont été initialement fournis ; le travail réalisé porte sur l’éditeur côté PC et sur le programme du robot UR5e.</p> <p>À partir de pièces placées aléatoirement sur un repère, le robot doit identifier leurs positions, les saisir et les placer selon la disposition. Le programme <strong>Python</strong>, quant à lui, doit permettre de dessiner les pièces, de vérifier les collisions possibles et de transformer leurs positions en poses robotiques (positions et orientations).</p>
+    html: <p>Le projet vise à relier une disposition dessinée des sept pièces de Tangram à une réalisation de cette disposition par un bras <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">robot UR5e</a>. Seuls le programme de <strong>reconnaissance par caméra</strong> et la <strong>calibration du repère</strong> ont été initialement fournis ; le travail réalisé porte sur l’éditeur côté PC et sur le programme du robot UR5e.</p> <p>À partir de pièces placées aléatoirement sur un repère, le robot doit identifier leurs positions, les saisir et les placer selon la disposition. Le programme <strong>Python</strong>, quant à lui, doit permettre de dessiner les pièces et de transformer leurs positions en poses robotiques (positions et orientations).</p>
   - heading: Approches et choix techniques
     html: <p>Python et <a href="https://www.pygame.org/" target="_blank" rel="noopener noreferrer">Pygame</a> fournissent un éditeur 2D avec déplacement, alignement magnétique, rotations par pas de 15° et annulation des actions. La caméra capture le plateau et associe les repères locaux détectés aux coordonnées du référentiel global du robot. L’export convertit la disposition 2D en poses 6D, transmises par TCP à un programme <a href="https://www.universal-robots.com/fr/produits/polyscope-5/" target="_blank" rel="noopener noreferrer"><i>Universal Robot</i> PolyScope 5</a> qui pilote l’effecteur final. L’édition s’effectue sur PC et le contrôleur UR du robot exécute les mouvements.</p>
   - heading: Résultats et limites
-    html: <p>L’éditeur, la localisation des pièces et la transmission de poses composent une chaîne de commande jusqu’au programme robot. Un exemple de calibration est fourni dans le projet. <strong>Les deux programmes sont directement fonctionnels sur l’UR5e.</strong> La détection des collisions entre les pièces sur le plateau réel et les vérifications de sécurité ne sont pas implémentées et restent à la charge de l’utilisateur.</p>
+    html: '<p>L’éditeur, la localisation des pièces et la transmission de poses composent une chaîne de commande jusqu’au programme robot. Un exemple de calibration est fourni dans le projet. <strong>Les deux programmes sont directement fonctionnels sur l’UR5e.</strong> Limite : ni l’accessibilité des cibles ni l’absence de collision des trajectoires ne sont vérifiées ; la sécurité du robot reste à la charge de l’opérateur.</p>'
   - heading: Compétences et technologies
     html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Conception et développement d’un logiciel d’édition 2D pour définir et vérifier une disposition de pièces.</li> <li>Conversion d’une disposition géométrique en poses robotiques et transmission des consignes au contrôleur.</li> <li>Développement d’une communication entre le logiciel PC et le programme embarqué du robot.</li> <li>Conception et intégration d’un programme PolyScope pour interpréter les poses reçues et piloter le préhenseur.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Programmation et interface :</strong> Python, Pygame.</li> <li><strong>Robotique :</strong> UR5e, PolyScope 5, préhenseur.</li> <li><strong>Vision et communication :</strong> caméra, calibration, TCP.</li> </ul> </li> </ul>
   resources:
@@ -102,7 +102,7 @@ projects:
       width: 1300
       height: 1100
       alt: Pièces de tangram rapprochées dans une composition
-      caption: Composition de pièces de Tangram, avec gestion des collisions.
+      caption: Pièces assemblées en une composition de Tangram.
     - src: assets/projects/tangram-layout-balanced.webp
       width: 1500
       height: 960
@@ -127,11 +127,11 @@ projects:
   repo: https://github.com/mlmdc/S7-stm32-ips
   sections:
   - heading: Problématique et objectifs
-    html: <p>À partir d’un moteur à courant continu et d’une carte STM32, la problématique consiste à concevoir une commande embarquée pour piloter le moteur en vitesse, en couple et en position. Il faut développer l’acquisition des mesures et le pilotage de l’actionneur, puis structurer les boucles de commande adaptées aux trois grandeurs voulues. Dans le périmètre réalisé ici, la commande PID porte sur la vitesse et la position, avec le couple comme objectif.</p>
+    html: <p>À partir d’un moteur à courant continu et d’une carte STM32, la problématique consiste à concevoir une commande embarquée pour piloter le moteur en vitesse, en couple et en position. Il faut développer l’acquisition des mesures et le pilotage de l’actionneur, puis structurer les boucles de commande adaptées aux trois grandeurs voulues.</p>
   - heading: Approches et choix techniques
     html: '<p>La carte STM32 et le micrologiciel développé ferment la boucle de vitesse entre le moteur et la carte : l’encodeur directement relié au moteur fournit le retour de vitesse, le PID calcule la commande et la carte envoie un signal PWM à l’étage de puissance relié au moteur, le tout complété par des mesures de tension et de courant. Des échanges série complètent cette chaîne.</p> <p>En parallèle, le modèle mathématique du moteur, à vide comme en charge, est construit à partir de mesures et de simulations. Le <strong>correcteur PID</strong> discret est lui-même conçu sur ces bases pour être ensuite intégré à la carte STM32.</p>'
   - heading: Résultats et limites
-    html: <p>Le micrologiciel rassemble l’acquisition par encodeur et convertisseur analogique-numérique (ADC), le filtrage, le calcul PID, la génération PWM, la télémétrie et la communication série. En plus du correcteur PID, la commande bidirectionnelle, l’anti-windup et la mise à jour automatique des paramètres PID sont implémentés. Un exemple de résultat fonctionnel est fourni en lien.</p>
+    html: '<p>Le micrologiciel rassemble l’acquisition par encodeur et convertisseur analogique-numérique (ADC), le filtrage, le calcul PID, la génération PWM, la télémétrie et la communication série. En plus du correcteur PID, la commande bidirectionnelle, l’anti-windup et la mise à jour automatique des paramètres PID sont implémentés. Un essai sur le moteur réel est présenté dans les ressources. Limite : la commande en couple, prévue, n’a pas été implémentée ; les boucles PID portent sur la vitesse et la position.</p>'
   - heading: Compétences et technologies
     html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Modélisation du comportement d’un moteur à vide et en charge à partir de mesures et de simulations.</li> <li>Conception et réglage d’une commande PID discrète pour le pilotage en vitesse et en position.</li> <li>Intégration de l’acquisition, du calcul de commande et du pilotage d’un actionneur sur une cible embarquée.</li> <li>Analyse des mesures et de la télémétrie pour l’ajustement des paramètres de commande.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Carte et développement embarqué :</strong> STM32F411, STM32CubeIDE.</li> <li><strong>Acquisition et actionnement :</strong> encodeur, ADC avec DMA, PWM, étage de puissance.</li> <li><strong>Communication :</strong> UART.</li> </ul> </li> </ul>
   resources:
@@ -146,16 +146,100 @@ projects:
       width: 981
       height: 525
       alt: Comparaison de réponses simulées du moteur à vide et en charge
-      caption: Comparaison de modèles dynamiques à vide et en charge.
+      caption: Modèles dynamiques simulés, à vide et en charge.
     - src: assets/projects/s7-control-interface.webp
       width: 1600
       height: 862
       alt: Interface de commande du moteur et de visualisation des mesures
       caption: Maquette d'IHM de commande et mesure, développée pendant le projet.
-    note: Les réponses du modèle sont des <strong>simulations</strong> ; l’exemple de mesures en série présente des <strong>données acquises sur le moteur réel</strong>.
     links:
     - label: Code source et notebooks
       url: https://github.com/mlmdc/S7-stm32-ips
+- type: Identification non linéaire · Modélisation floue · Commande prédictive (MPC)
+  title: Modélisation et commande floues d’une grue volante
+  summary: 'Étude de modélisation d’une grue volante : comparaison de modèles flous et neuro-flous, puis évaluation d’une commande prédictive en simulation.'
+  image:
+    src: assets/projects/helicrane-clustering-detail.webp
+    width: 570
+    height: 422
+    alt: Zones de fonctionnement de la grue volante identifiées par clustering de Gustafson-Kessel
+  repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
+  sections:
+  - heading: Problématique et objectifs
+    html: <p>Le projet explore, à partir d’un jeu de données statiques fourni, la représentation d’une <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">grue volante</a>. L’étude porte sur plusieurs modèles, du modèle paramétrique aux <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">modèles flous</a> et <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-flous</a>, afin de les implémenter et de les comparer.</p> <p>Une seconde partie porte sur la commande prédictive du meilleur modèle flou de la grue volante.</p>
+  - heading: Approches et choix techniques
+    html: <p>Les données statiques fournies et un simulateur sont exploités sous <i>MATLAB</i> pour étudier et déterminer la dynamique de la grue volante. Le simulateur est fourni sous forme de fichier <i>MATLAB</i> compilé, et non sous forme de code source. À partir de signaux d’excitation, comme des séquences binaires pseudo-aléatoires (PRBS) et des échelons réguliers, le script détermine le modèle et son domaine de fonctionnement.</p> <p>Pour construire le modèle flou, un algorithme de regroupement de Gustafson-Kessel répartit les observations en cinq zones de fonctionnement. Des fonctions d’appartenance gaussiennes pondèrent ensuite, dans chaque zone, l’estimation par moindres carrés pondérés régularisés d’un modèle ARX local d’ordre 2 et de retard 2. Les réponses locales sont comparées à celles d’un réseau NARX comportant des retards d’entrée et de sortie ainsi qu’une couche cachée de dix neurones.</p> <p>Enfin, les modèles locaux sont convertis en représentations d’état, puis combinés dans un contrôleur prédictif. La simulation suit une référence de premier ordre composée de consignes en paliers. L’horizon de prédiction est fixé à 80 échantillons et l’entrée de commande est limitée entre 0 et 1,3.</p>
+  - heading: Résultats et limites
+    html: '<p>Les figures présentent les réponses simulées des modèles identifiés et du contrôleur prédictif sur des consignes en échelons et chirp. Limite : étude en simulation uniquement, sur le simulateur fourni, sans métrique d’erreur agrégée.</p>'
+  - heading: Compétences et technologies
+    html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Identification de la dynamique d’un système à partir de signaux d’excitation.</li> <li>Construction de modèles locaux et neuro-flous adaptés à un système non linéaire.</li> <li>Représentation d’un système en espace d’état et simulation d’une commande prédictive.</li> <li>Évaluation et comparaison des performances des modèles à partir de leurs réponses simulées.</li> <li>Structuration d’une démarche de modélisation et de commande pour un système aérien autonome.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Logiciel :</strong> MATLAB.</li> <li><strong>Identification :</strong> signaux PRBS et échelons, modèles ARX/NARX, moindres carrés pondérés.</li> <li><strong>Modélisation floue :</strong> clustering de Gustafson-Kessel, modèles neuro-flous.</li> </ul> </li> </ul>
+  resources:
+    heading: Ressources
+    figures:
+    - src: assets/projects/helicrane-response.webp
+      width: 1366
+      height: 645
+      alt: Réponse du contrôleur à une consigne en échelons
+      caption: Suivi qualitatif en échelons.
+    - src: assets/projects/helicrane-chirp-detail.webp
+      width: 1366
+      height: 645
+      alt: Réponse du contrôleur à une consigne chirp
+      caption: Réponse à une consigne chirp.
+    - src: assets/projects/helicrane-clustering-detail.webp
+      width: 570
+      height: 422
+      alt: Zones de fonctionnement identifiées par clustering de Gustafson-Kessel
+      caption: Clustering des zones de fonctionnement.
+    links:
+    - label: Code source, figures et ressources
+      url: https://github.com/mlmdc/NL_fuzzy_modeling_controling
+- type: Localisation · Estimation non linéaire · Optimisation numérique
+  title: Estimation de position par descentes de gradient
+  summary: Comparaison de méthodes de moindres carrés non linéaires pour estimer une position à partir de mesures de distance bruitées.
+  image:
+    src: assets/icons/nl_triang_icon.webp
+    width: 560
+    height: 420
+    alt: Illustration du projet d’estimation de position par triangulation non linéaire
+  repo: https://github.com/mlmdc/LM_triangulation
+  sections:
+  - heading: Problématique et objectifs
+    html: '<p>Les coordonnées de trois stations de base et les distances bruitées qui les séparent du téléphone sont connues : sa position doit être estimée à partir de ces mesures. Le bruit pouvant empêcher les trois cercles de se croiser exactement, il n’existe pas de solution exacte, mais seulement une estimation du point de croisement. Cette estimation repose sur les méthodes de <strong>Gauss-Newton</strong> et de <strong>Levenberg-Marquardt</strong>, ainsi que sur les variantes amorties de cette dernière.</p>'
+  - heading: Approches et choix techniques
+    html: <p>Le script <i>MATLAB</i> calcule les distances prédites, les résidus et leur jacobienne, puis compare les méthodes de Gauss-Newton, de Levenberg-Marquardt (LM) et sa variante pondérée (WLM). La méthode de Gauss-Newton est utilisée sans amortissement et sert de base de comparaison ; LM amortit les mises à jour, tandis que WLM pondère les mesures selon la variance estimée pour chaque station. Trois fonctions <i>MATLAB</i> compilées fournissent les mesures bruitées à chaque étape.</p>
+  - heading: Résultats et limites
+    html: '<p>Les figures présentent les cercles de distance et les estimations de position de chaque méthode sur les données du projet. Constat : le coût chute rapidement lors des premières itérations puis fluctue, et LM simple devient instable sur 5 000 itérations ; un critère d’arrêt fondé sur la convergence compte donc davantage que le nombre d’itérations.</p>'
+  - heading: Compétences et technologies
+    html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Formulation et résolution d’un problème de positionnement à partir de mesures de distance.</li> <li>Évaluation de la qualité d’une estimation à partir des résidus et de la sensibilité du modèle.</li> <li>Comparaison de méthodes itératives et intégration de l’incertitude des mesures dans l’estimation.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Logiciel :</strong> MATLAB.</li> <li><strong>Estimation numérique :</strong> moindres carrés non linéaires, Gauss-Newton, Levenberg-Marquardt.</li> <li><strong>Mesures et pondération :</strong> résidus, jacobienne des distances, variance estimée.</li> </ul> </li> </ul>
+  resources:
+    heading: Ressources
+    figures:
+    - src: assets/projects/triangulation.webp
+      width: 550
+      height: 418
+      alt: Cercles de mesure et trajectoire estimée par WLM
+      caption: Estimation de position et mesures de distance avec WLM.
+    - src: assets/projects/triangulation-wlm-gradient.webp
+      width: 570
+      height: 422
+      alt: Gradient de chacun des paramètres selon le nombre d’itérations de WLM
+      caption: Gradient des paramètres au fil des 5000 itérations de WLM.
+    - src: assets/projects/triangulation-lm-parameter-errors.webp
+      width: 570
+      height: 422
+      alt: Erreur de chacun des paramètres selon le nombre d’itérations de LM
+      caption: Erreurs des paramètres au fil des itérations de LM.
+    - src: assets/projects/triangulation-error-history.webp
+      width: 570
+      height: 422
+      alt: Évolution de l’erreur au cours des itérations
+      caption: Évolution de l’erreur au cours de 5000 itérations.
+    links:
+    - label: Rapport du projet (PDF)
+      url: https://github.com/mlmdc/LM_triangulation/blob/main/Report.pdf
+    - label: Code source et figures
+      url: https://github.com/mlmdc/LM_triangulation
 - type: Instrumentation · Analyse modale expérimentale · Acquisition embarquée
   title: 'Flexion XS : mesure, contrôle et analyse vibratoire'
   summary: 'Plateforme expérimentale pédagogique pour l’étude des vibrations d’une réglette instrumentée : développement de la chaîne d’acquisition et analyse des mesures.'
@@ -171,7 +255,7 @@ projects:
   - heading: Approches et choix techniques
     html: '<p>La carte STM32 sert de base à cette plateforme pédagogique : elle acquiert les différents signaux nécessaires (vitesse du moteur, accéléromètre, etc.) tout en pilotant les actionneurs. Les mesures sont transmises par une liaison série et traitées par des scripts Python. Les acquisitions sont enregistrées pour être analysées hors ligne, notamment en régime harmonique.</p> <p>Les notebooks traitent les mesures pour étudier la réponse fréquentielle, estimer les fréquences propres et l’amortissement, puis reconstruire les formes modales. Ces formes sont comparées à celles d’un modèle éléments finis de poutre d’Euler-Bernoulli à l’aide du critère MAC. Les résultats expérimentaux et les étapes de traitement sont consultables dans les notebooks et les fichiers de mesure du projet.</p>'
   - heading: Résultats et limites
-    html: <p>Les résultats expérimentaux sont disponibles dans les fichiers de mesure et les notebooks, avec des analyses en régime libre et harmonique. Ils illustrent les méthodes de mesure et d’analyse dans un cadre pédagogique. L’identification du troisième mode et la répétabilité des traitements restent à approfondir ; ces résultats ne constituent pas une validation définitive du modèle.</p>
+    html: '<p>Les fichiers de mesure et les notebooks couvrent les régimes libre et harmonique, de l’acquisition embarquée à la comparaison modale avec le modèle de poutre. Limite : le troisième mode et la répétabilité des essais restent à approfondir ; le modèle n’est donc pas encore validé.</p>'
   - heading: Compétences et technologies
     html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Analyse du comportement vibratoire d’une structure à partir de mesures et de modèles mécaniques.</li> <li>Caractérisation des réponses fréquentielles et modales pour comprendre la dynamique de la structure.</li> <li>Conduite d’essais en régimes libre et harmonique pour caractériser la réponse de la structure.</li> <li>Conception et évolution de la chaîne d’acquisition pour piloter la plateforme et exploiter les mesures.</li> <li>Développement et amélioration de la plateforme expérimentale, de l’instrumentation au traitement des données.</li> <li>Structuration du flux de mesure, de l’acquisition sur la carte à l’analyse des données enregistrées.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Embarqué et acquisition :</strong> carte STM32, communication série.</li> <li><strong>Programmation et analyse :</strong> Python.</li> <li><strong>Modélisation :</strong> éléments finis, poutre d’Euler-Bernoulli, critère MAC.</li> </ul> </li> </ul>
   resources:
@@ -205,84 +289,9 @@ projects:
     links:
     - label: Firmware, mesures et analyses
       url: https://github.com/mlmdc/Flexion-XS
-- type: Identification non linéaire · Modélisation floue · Commande prédictive (MPC)
-  title: Modélisation et commande floues d’une grue volante
-  summary: 'Étude de modélisation d’une grue volante : comparaison de modèles flous et neuro-flous, puis évaluation d’une commande prédictive en simulation.'
-  image:
-    src: assets/projects/helicrane-clustering-detail.webp
-    width: 570
-    height: 422
-    alt: Zones de fonctionnement de la grue volante identifiées par clustering de Gustafson-Kessel
-  repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
-  sections:
-  - heading: Problématique et objectifs
-    html: <p>Le projet explore, à partir d’un jeu de données statiques fourni, la représentation d’une <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">grue volante</a>. L’étude porte sur plusieurs modèles, du modèle paramétrique aux <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">modèles flous</a> et <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-flous</a>, afin de les implémenter et de les comparer.</p> <p>Une seconde partie porte sur la commande prédictive du meilleur modèle flou de la grue volante. Il s’agit cependant d’une étude théorique de calcul et de simulation, sans application directe à une grue volante réelle.</p>
-  - heading: Approches et choix techniques
-    html: <p>Les données statiques fournies et un simulateur sont exploités sous <i>MATLAB</i> pour étudier et déterminer la dynamique de la grue volante. Le simulateur est fourni sous forme de fichier <i>MATLAB</i> compilé, et non sous forme de code source. À partir de signaux d’excitation, comme des séquences binaires pseudo-aléatoires (PRBS) et des échelons réguliers, le script détermine le modèle et son domaine de fonctionnement.</p> <p>Pour construire le modèle flou, un algorithme de regroupement de Gustafson-Kessel répartit les observations en cinq zones de fonctionnement. Des fonctions d’appartenance gaussiennes pondèrent ensuite, dans chaque zone, l’estimation par moindres carrés pondérés régularisés d’un modèle ARX local d’ordre 2 et de retard 2. Les réponses locales sont comparées à celles d’un réseau NARX comportant des retards d’entrée et de sortie ainsi qu’une couche cachée de dix neurones.</p> <p>Enfin, les modèles locaux sont convertis en représentations d’état, puis combinés dans un contrôleur prédictif. La simulation suit une référence de premier ordre composée de consignes en paliers. L’horizon de prédiction est fixé à 80 échantillons et l’entrée de commande est limitée entre 0 et 1,3. Cette étape évalue le comportement du modèle et du contrôleur dans le simulateur, sans piloter de grue volante réelle.</p>
-  - heading: Résultats et limites
-    html: <p>Les figures illustrent qualitativement les modèles et les réponses simulées du contrôleur, mais ne constituent pas des mesures réalisées sur une grue volante réelle. Le dépôt ne fournit pas de métrique d’erreur agrégée. L’objectif est d’apprendre les méthodes de modélisation et de commande, et non de les déployer directement.</p>
-  - heading: Compétences et technologies
-    html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Identification de la dynamique d’un système à partir de signaux d’excitation.</li> <li>Construction de modèles locaux et neuro-flous adaptés à un système non linéaire.</li> <li>Représentation d’un système en espace d’état et simulation d’une commande prédictive.</li> <li>Évaluation et comparaison des performances des modèles à partir de leurs réponses simulées.</li> <li>Structuration d’une démarche de modélisation et de commande pour un système aérien autonome.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Logiciel :</strong> MATLAB.</li> <li><strong>Identification :</strong> signaux PRBS et échelons, modèles ARX/NARX, moindres carrés pondérés.</li> <li><strong>Modélisation floue :</strong> clustering de Gustafson-Kessel, modèles neuro-flous.</li> </ul> </li> </ul>
-  resources:
-    heading: Ressources
-    figures:
-    - src: assets/projects/helicrane-response.webp
-      width: 1366
-      height: 645
-      alt: Réponse du contrôleur à une consigne en échelons
-      caption: Suivi qualitatif en échelons.
-    - src: assets/projects/helicrane-chirp-detail.webp
-      width: 1366
-      height: 645
-      alt: Réponse du contrôleur à une consigne chirp
-      caption: Réponse à une consigne chirp.
-    - src: assets/projects/helicrane-clustering-detail.webp
-      width: 570
-      height: 422
-      alt: Zones de fonctionnement identifiées par clustering de Gustafson-Kessel
-      caption: Clustering des zones de fonctionnement.
-    links:
-    - label: Code source, figures et ressources
-      url: https://github.com/mlmdc/NL_fuzzy_modeling_controling
-- type: Génie logiciel · Programmation orientée objet · Git & CI/CD en équipe
-  title: Reignib
-  summary: Projet étudiant de développement d’un jeu de cartes narratif, permettant d’explorer la programmation orientée objet en Python et les méthodes de gestion de projet informatique.
-  image:
-    src: assets/icons/reignib_icon.webp
-    width: 1200
-    height: 900
-    alt: Illustration du projet de jeu de cartes narratif Reignib
-  repo: https://github.com/mlmdc/S6_CPO_Game
-  sections:
-  - heading: Problématique et objectifs
-    html: <p>Reignib est un projet étudiant inspiré du jeu <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a> de Nerial, conçu pour mettre en pratique la programmation orientée objet en Python dans le cadre d’un projet technique complet. La conception d’un jeu de cartes fournit un cadre concret pour organiser le développement, collaborer sur le code et appliquer des outils de gestion des versions et d’intégration continue.</p>
-  - heading: Approches et choix techniques
-    html: <p>Le jeu est entièrement développé en <strong>Python</strong>, avec <a href="https://pyglet.org/" target="_blank" rel="noopener noreferrer">Pyglet</a> comme bibliothèque graphique pour gérer l’affichage et les entrées.</p> <p>Sa structure <strong>orientée objet</strong> répartit les fonctionnalités entre des classes dédiées aux cartes, aux menus, aux statistiques et à la gestion des événements, qu’ils soient narratifs ou techniques. Les données des cartes et leurs effets sont stockés dans des fichiers CSV. Git et GitLab CI/CD accompagnent le suivi des versions et l’intégration du code tout au long du projet.</p>
-  - heading: Résultats et limites
-    html: <p>Le projet aboutit à un prototype jouable de jeu de cartes, avec des choix proposés au joueur, des indicateurs, des menus, de l’audio et une sauvegarde locale. Ce résultat illustre la mise en œuvre des apprentissages en programmation et en gestion de projet. L’objectif était de mettre ces méthodes en pratique, et non de livrer un jeu commercial.</p>
-  - heading: Compétences et technologies
-    html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Conception et structuration d’une application selon une approche orientée objet.</li> <li>Organisation du développement logiciel et coordination des contributions d’une équipe.</li> <li>Structuration des données de l’application et intégration au logiciel.</li> <li>Mise en place d’un cycle d’intégration et de livraison du logiciel.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Programmation :</strong> Python.</li> <li><strong>Gestion de versions et CI/CD :</strong> Git, GitLab CI/CD.</li> <li><strong>Données :</strong> fichiers CSV.</li> </ul> </li> </ul>
-  resources:
-    heading: Ressources
-    figures:
-    - src: assets/projects/reignib.webp
-      width: 1400
-      height: 788
-      alt: Illustration de paysage urbain de l’univers de Reignib
-      caption: Univers visuel du jeu.
-    - src: assets/projects/reignib-character-detail.webp
-      width: 512
-      height: 512
-      alt: Portrait illustré d’un personnage de Reignib
-      caption: Personnage du jeu.
-    links:
-    - label: Dossier de conception UML
-      url: https://github.com/mlmdc/S6_CPO_Game/blob/main/UML/REIGNIB_presentation.pdf
-    - label: Code source et ressources
-      url: https://github.com/mlmdc/S6_CPO_Game
 - type: Apprentissage supervisé · Optimisation métaheuristique · Preuve de travail
   title: Classification du cancer du sein par essaim particulaire et réseau de neurones
-  summary: 'Preuve de travail : mise en œuvre et comparaison de deux méthodes de classification, l’optimisation par essaim particulaire et un réseau de neurones, sur des données de cancer du sein. Un exercice de méthode plutôt qu’un projet abouti.'
+  summary: 'Preuve de travail : mise en œuvre et comparaison de deux méthodes de classification, l’optimisation par essaim particulaire et un réseau de neurones, sur des données de cancer du sein.'
   image:
     src: assets/icons/pso_nn_icons.webp
     width: 560
@@ -291,11 +300,11 @@ projects:
   repo: https://github.com/mlmdc/PSO_NN_bc
   sections:
   - heading: Problématique et objectifs
-    html: '<p>L’étude comparative s’appuie sur un extrait du jeu de données Wisconsin Diagnostic Breast Cancer (WDBC), qui contient 569 échantillons décrits par 30 mesures cellulaires et classés comme bénins ou malins. Le projet vise à comparer deux méthodes de <strong>classification</strong>, <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">l''optimisation par essaim particulaire</a> et par <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">réseau de neurones feedforward</a>, à partir des prédictions de malignité des échantillons. Il s’agit d’une <strong>preuve de travail</strong> : il démontre la maîtrise de la démarche (préparation des données, entraînement, validation croisée, comparaison) plutôt qu’il ne livre un classifieur finalisé. Il ne constitue en aucun cas un outil de diagnostic clinique.</p>'
+    html: '<p>L’étude comparative s’appuie sur un extrait du jeu de données Wisconsin Diagnostic Breast Cancer (WDBC), qui contient 569 échantillons décrits par 30 mesures cellulaires et classés comme bénins ou malins. Le projet vise à comparer deux méthodes de <strong>classification</strong>, <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">l''optimisation par essaim particulaire</a> et par <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">réseau de neurones feedforward</a>, à partir des prédictions de malignité des échantillons. Il s’agit d’une <strong>preuve de travail</strong> : il démontre la maîtrise de la démarche (préparation des données, entraînement, validation croisée, comparaison) plutôt qu’il ne livre un classifieur finalisé.</p>'
   - heading: Approches et choix techniques
-    html: '<p>Le script <i>MATLAB</i> compare deux approches sur le jeu de données WDBC : un réseau de neurones feedforward, entraîné par rétropropagation, et un classifieur linéaire dont les poids sont optimisés par essaim particulaire. Le jeu de données est divisé en plusieurs sous-ensembles afin de réaliser des <strong>validations croisées</strong>. La comparaison porte sur le meilleur résultat obtenu lors de ces validations. Les valeurs de sortie sont converties en codes de classe 2 (malin) ou 4 (bénin) à l’aide d’un seuil fixé à 3.</p> <p>Les entrées sont utilisées à leur échelle d’origine, sans normalisation. Le rapport présente aussi une expérience avec un réseau à activations non linéaires, mais celle-ci n’est pas reproduite dans le script versionné. Les résultats obtenus sur les 569 échantillons ne constituent pas une évaluation indépendante : les données participent à l’apprentissage ou à la sélection des modèles. Les scores doivent donc être interprétés comme des résultats d’expérimentation pédagogique, et non comme une mesure fiable de la capacité de généralisation ou des performances cliniques.</p>'
+    html: '<p>Le script <i>MATLAB</i> compare deux approches sur le jeu de données WDBC : un réseau de neurones feedforward, entraîné par rétropropagation, et un classifieur linéaire dont les poids sont optimisés par essaim particulaire. Le jeu de données est divisé en plusieurs sous-ensembles afin de réaliser des <strong>validations croisées</strong>. La comparaison porte sur le meilleur résultat obtenu lors de ces validations. Les valeurs de sortie sont converties en codes de classe 2 (malin) ou 4 (bénin) à l’aide d’un seuil fixé à 3.</p> <p>Les entrées sont utilisées à leur échelle d’origine, sans normalisation.</p>'
   - heading: Résultats et limites
-    html: '<p>Le rapport indique 99,12 % d’exactitude pour le réseau feedforward non linéaire et 97,53 % pour le classifieur linéaire optimisé par PSO. Ces scores sont calculés sur les données ayant servi à l’apprentissage : ils valident la mise en œuvre des méthodes, pas leur capacité de généralisation. Pour devenir un projet abouti, le travail nécessiterait un jeu de test indépendant, la normalisation des entrées et la reproduction de toutes les expériences dans le script versionné.</p>'
+    html: '<p>Le rapport indique 99,12 % d’exactitude (564/569) pour le réseau feedforward non linéaire et 97,53 % (555/569) pour le classifieur linéaire optimisé par PSO. Limite : ces scores sont calculés sur les données d’apprentissage et le réseau non linéaire n’est pas reproduit dans le script versionné ; ils valident la mise en œuvre, pas la généralisation, et ce travail n’est pas un outil clinique.</p>'
   - heading: Compétences et technologies
     html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Conception et comparaison de classifieurs supervisés à partir de données multidimensionnelles.</li> <li>Évaluation des performances de classification et analyse des erreurs du modèle.</li> <li>Optimisation des paramètres d’un classifieur et comparaison de différentes approches d’apprentissage.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Logiciel :</strong> MATLAB.</li> <li><strong>Modèles et optimisation :</strong> réseau de neurones feedforward, essaim particulaire, classifieur linéaire.</li> <li><strong>Données et évaluation :</strong> jeu WDBC, validation croisée, matrices de confusion.</li> </ul> </li> </ul>
   resources:
@@ -337,7 +346,7 @@ projects:
   - heading: Approches et choix techniques
     html: <p>Le script <i>MATLAB</i> compare les estimations par moindres carrés selon différentes méthodes et différentes <strong>normalisations</strong>, comme la <a href="https://en.wikipedia.org/wiki/Feature_scaling" target="_blank" rel="noopener noreferrer">normalisation min-max</a> ou la <a href="https://fr.wikipedia.org/wiki/Score_z" target="_blank" rel="noopener noreferrer">standardisation par score-z</a>. Le nombre de composantes est choisi pour expliquer 95 % de la variance cumulée. Une expérience distincte utilise la PCR et une entrée synthétique corrélée pour observer l’évolution des coefficients. Le script comprend aussi une validation croisée en sept plis.</p>
   - heading: Résultats et limites
-    html: <p>Les figures fournies montrent les courbes ajustées, les erreurs et l’évolution des coefficients selon l’échelle et la corrélation. Elles illustrent le comportement des méthodes sur 21 observations. L’expérience de colinéarité peut varier d’une exécution à l’autre.</p>
+    html: '<p>Les figures présentent les courbes ajustées, les erreurs et l’évolution des coefficients selon l’échelle et la corrélation. Limite : avec 21 observations, les résultats restent exploratoires, et l’expérience de colinéarité varie d’une exécution à l’autre.</p>'
   - heading: Compétences et technologies
     html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Construction et comparaison de modèles de régression à partir de données expérimentales.</li> <li>Analyse de la colinéarité et sélection d’une représentation pertinente des variables.</li> <li>Préparation des données et évaluation des performances d’un modèle, en tenant compte des limites du protocole.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Logiciel :</strong> MATLAB.</li> <li><strong>Régression :</strong> moindres carrés, ACP, régression PCR.</li> <li><strong>Prétraitement et évaluation :</strong> normalisation min-max, score-z, validation croisée à sept plis.</li> </ul> </li> </ul>
   resources:
@@ -361,52 +370,42 @@ projects:
     links:
     - label: Scripts, données et autres figures
       url: https://github.com/mlmdc/PCA_PCR_model_identification
-- type: Localisation · Estimation non linéaire · Optimisation numérique
-  title: Estimation de position par descentes de gradient
-  summary: Comparaison de méthodes de moindres carrés non linéaires pour estimer une position à partir de mesures de distance bruitées.
+- type: Génie logiciel · Programmation orientée objet · Git & CI/CD en équipe
+  title: Reignib
+  summary: Projet étudiant de développement d’un jeu de cartes narratif, permettant d’explorer la programmation orientée objet en Python et les méthodes de gestion de projet informatique.
   image:
-    src: assets/icons/nl_triang_icon.webp
-    width: 560
-    height: 420
-    alt: Illustration du projet d’estimation de position par triangulation non linéaire
-  repo: https://github.com/mlmdc/LM_triangulation
+    src: assets/icons/reignib_icon.webp
+    width: 1200
+    height: 900
+    alt: Illustration du projet de jeu de cartes narratif Reignib
+  repo: https://github.com/mlmdc/S6_CPO_Game
   sections:
   - heading: Problématique et objectifs
-    html: '<p>Les coordonnées de trois stations de base et les distances bruitées qui les séparent du téléphone sont connues : sa position doit être estimée à partir de ces mesures. Le bruit pouvant empêcher les trois cercles de se croiser exactement, il n’existe pas de solution exacte, mais seulement une estimation du point de croisement. Cette estimation repose sur les méthodes de <strong>Gauss-Newton</strong> et de <strong>Levenberg-Marquardt</strong>, ainsi que sur les variantes amorties de cette dernière.</p>'
+    html: <p>Reignib est un projet étudiant inspiré du jeu <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a> de Nerial, conçu pour mettre en pratique la programmation orientée objet en Python dans le cadre d’un projet technique complet. La conception d’un jeu de cartes fournit un cadre concret pour organiser le développement, collaborer sur le code et appliquer des outils de gestion des versions et d’intégration continue.</p>
   - heading: Approches et choix techniques
-    html: <p>Le script <i>MATLAB</i> calcule les distances prédites, les résidus et leur jacobienne, puis compare les méthodes de Gauss-Newton, de Levenberg-Marquardt (LM) et sa variante pondérée (WLM). La méthode de Gauss-Newton est utilisée sans amortissement et sert de base de comparaison ; LM amortit les mises à jour, tandis que WLM pondère les mesures selon la variance estimée pour chaque station. Trois fonctions <i>MATLAB</i> compilées fournissent les mesures bruitées à chaque étape.</p>
+    html: <p>Le jeu est entièrement développé en <strong>Python</strong>, avec <a href="https://pyglet.org/" target="_blank" rel="noopener noreferrer">Pyglet</a> comme bibliothèque graphique pour gérer l’affichage et les entrées.</p> <p>Sa structure <strong>orientée objet</strong> répartit les fonctionnalités entre des classes dédiées aux cartes, aux menus, aux statistiques et à la gestion des événements, qu’ils soient narratifs ou techniques. Les données des cartes et leurs effets sont stockés dans des fichiers CSV. Git et GitLab CI/CD accompagnent le suivi des versions et l’intégration du code tout au long du projet.</p>
   - heading: Résultats et limites
-    html: <p>Les mesures fournies alimentent le calcul des résidus et de la jacobienne. Les figures montrent les cercles associés aux distances et les trajectoires estimées par les méthodes comparées. Elles permettent de comparer les estimations de position des différentes méthodes sur les données du projet.</p>
+    html: <p>Le projet aboutit à un prototype jouable de jeu de cartes, avec des choix proposés au joueur, des indicateurs, des menus, de l’audio et une sauvegarde locale, développé en équipe avec Git et GitLab CI/CD.</p>
   - heading: Compétences et technologies
-    html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Formulation et résolution d’un problème de positionnement à partir de mesures de distance.</li> <li>Évaluation de la qualité d’une estimation à partir des résidus et de la sensibilité du modèle.</li> <li>Comparaison de méthodes itératives et intégration de l’incertitude des mesures dans l’estimation.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Logiciel :</strong> MATLAB.</li> <li><strong>Estimation numérique :</strong> moindres carrés non linéaires, Gauss-Newton, Levenberg-Marquardt.</li> <li><strong>Mesures et pondération :</strong> résidus, jacobienne des distances, variance estimée.</li> </ul> </li> </ul>
+    html: <ul> <li><strong>Compétences métier</strong> <ul> <li>Conception et structuration d’une application selon une approche orientée objet.</li> <li>Organisation du développement logiciel et coordination des contributions d’une équipe.</li> <li>Structuration des données de l’application et intégration au logiciel.</li> <li>Mise en place d’un cycle d’intégration et de livraison du logiciel.</li> </ul> </li> <li><strong>Technologies et logiciels</strong> <ul> <li><strong>Programmation :</strong> Python.</li> <li><strong>Gestion de versions et CI/CD :</strong> Git, GitLab CI/CD.</li> <li><strong>Données :</strong> fichiers CSV.</li> </ul> </li> </ul>
   resources:
     heading: Ressources
     figures:
-    - src: assets/projects/triangulation.webp
-      width: 550
-      height: 418
-      alt: Cercles de mesure et trajectoire estimée par WLM
-      caption: Estimation de position et mesures de distance avec WLM.
-    - src: assets/projects/triangulation-wlm-gradient.webp
-      width: 570
-      height: 422
-      alt: Gradient de chacun des paramètres selon le nombre d’itérations de WLM
-      caption: Gradient des paramètres au fil des 5000 itérations de WLM.
-    - src: assets/projects/triangulation-lm-parameter-errors.webp
-      width: 570
-      height: 422
-      alt: Erreur de chacun des paramètres selon le nombre d’itérations de LM
-      caption: Erreurs des paramètres au fil des itérations de LM.
-    - src: assets/projects/triangulation-error-history.webp
-      width: 570
-      height: 422
-      alt: Évolution de l’erreur au cours des itérations
-      caption: Évolution de l’erreur au cours de 5000 itérations.
+    - src: assets/projects/reignib.webp
+      width: 1400
+      height: 788
+      alt: Illustration de paysage urbain de l’univers de Reignib
+      caption: Univers visuel du jeu.
+    - src: assets/projects/reignib-character-detail.webp
+      width: 512
+      height: 512
+      alt: Portrait illustré d’un personnage de Reignib
+      caption: Personnage du jeu.
     links:
-    - label: Rapport du projet (PDF)
-      url: https://github.com/mlmdc/LM_triangulation/blob/main/Report.pdf
-    - label: Code source et figures
-      url: https://github.com/mlmdc/LM_triangulation
+    - label: Dossier de conception UML
+      url: https://github.com/mlmdc/S6_CPO_Game/blob/main/UML/REIGNIB_presentation.pdf
+    - label: Code source et ressources
+      url: https://github.com/mlmdc/S6_CPO_Game
 experience:
 - date: Septembre 2025 - mars 2026
   title: Stagiaire ingénieur robotique

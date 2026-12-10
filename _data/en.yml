@@ -79,11 +79,11 @@ projects:
   repo: https://github.com/mlmdc/UR_tangram_control
   sections:
   - heading: Goals and scope
-    html: <p>The project links a Tangram layout created on a Pygame screen to its assembly by a <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">UR5e robot</a>. The camera-recognition program and reference-frame calibration were provided at the outset. The project work is focused on the PC-side editor and the UR5e program. The editor lets users arrange the pieces, check for potential collisions and convert the layout into robot poses.</p>
+    html: <p>The project links a Tangram layout created on a Pygame screen to its assembly by a <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">UR5e robot</a>. The camera-recognition program and reference-frame calibration were provided at the outset. The project work is focused on the PC-side editor and the UR5e program. The editor lets users arrange the pieces and converts the layout into robot poses.</p>
   - heading: Approach and technical choices
     html: <p>The <strong>Python</strong> application, built with <a href="https://www.pygame.org/" target="_blank" rel="noopener noreferrer">Pygame</a>, provides a 2D editor with drag-and-drop, snapping, 15-degree rotations and undo. The camera captures the board and maps the detected local frames to the robot's global reference frame. The application converts the layout into six-dimensional poses and sends them over TCP to a <a href="https://www.universal-robots.com/fr/produits/polyscope-5/" target="_blank" rel="noopener noreferrer"><em>Universal Robots</em> PolyScope 5</a> controller. The robot controller interprets the received poses and controls the end effector.</p>
   - heading: Results and limitations
-    html: <p>The editor, pose conversion, TCP communication and PolyScope program form an end-to-end software and control pipeline. The project includes the PC-side application and the PolyScope program for use with the UR5e, together with a calibration example. <strong>Both programs run directly on the UR5e.</strong> Collision detection between pieces on the physical board and safety checks are not implemented and remain the user's responsibility.</p>
+    html: '<p>The editor, pose conversion, TCP communication and PolyScope program form an end-to-end software and control pipeline. The project includes the PC-side application and the PolyScope program for use with the UR5e, together with a calibration example. <strong>Both programs run directly on the UR5e.</strong> Limitation: reachability and collision-free paths are not checked, so robot safety remains the operator''s responsibility.</p>'
   - heading: Skills and technologies
     html: <ul><li><strong>Professional competencies</strong><ul><li>Design and develop 2D software for defining and validating a parts layout.</li><li>Transform geometric layouts into robot poses and transmit commands to the controller.</li><li>Implement communication between a PC application and the robot program.</li><li>Develop and integrate a PolyScope program to interpret received poses and control the gripper.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Programming and interface:</strong> Python, Pygame.</li><li><strong>Robotics:</strong> UR5e, PolyScope 5, gripper.</li><li><strong>Vision and communication:</strong> camera, calibration, TCP.</li></ul></li></ul>
   resources:
@@ -103,7 +103,7 @@ projects:
       width: 1300
       height: 1100
       alt: Tangram pieces arranged together to illustrate collision handling.
-      caption: Tangram layout illustrating collision handling.
+      caption: Pieces assembled into a Tangram composition.
     - src: assets/projects/tangram-layout-balanced.webp
       width: 1500
       height: 960
@@ -128,11 +128,11 @@ projects:
   repo: https://github.com/mlmdc/S7-stm32-ips
   sections:
   - heading: Goals and scope
-    html: <p>The project develops embedded control for a DC motor, with speed, torque and position as target quantities. The work covers measurement acquisition, actuator drive and the organisation of the control loops. In the implemented scope, PID control is applied to speed and position while torque remains a target rather than a completed control loop.</p>
+    html: <p>The project develops embedded control for a DC motor, with speed, torque and position as target quantities. The work covers measurement acquisition, actuator drive and the organisation of the control loops.</p>
   - heading: Approach and technical choices
     html: '<p>The STM32 board and firmware close the speed-control loop: a motor-mounted encoder supplies speed feedback, a discrete PID controller calculates the command, and the board drives the power stage through PWM. Voltage and current acquisition and serial communication complete the setup. In parallel, measurements and simulations are used to model the motor under no-load and loaded conditions, informing the controller design.</p>'
   - heading: Results and limitations
-    html: <p>The firmware integrates encoder and ADC acquisition, filtering, PID computation, PWM generation, telemetry and serial communication. It also implements bidirectional control, anti-windup and automatic PID parameter updates. The linked project includes a working example.</p>
+    html: '<p>The firmware integrates encoder and ADC acquisition, filtering, PID computation, PWM generation, telemetry and serial communication. It also implements bidirectional control, anti-windup and automatic PID parameter updates. A test on the real motor is shown in the resources. Limitation: torque control was scoped but not implemented; the PID loops cover speed and position.</p>'
   - heading: Skills and technologies
     html: <ul><li><strong>Professional competencies</strong><ul><li>Develop a motor model for no-load and loaded operating conditions using measurements and simulation.</li><li>Design and tune discrete PID control for speed and position.</li><li>Integrate sensing, control computation and actuator drive on an embedded target.</li><li>Use measurements and telemetry to assess and adjust controller parameters.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Board and embedded development:</strong> STM32F411, STM32CubeIDE.</li><li><strong>Acquisition and actuation:</strong> encoder, ADC with DMA, PWM, power stage.</li><li><strong>Communication:</strong> UART.</li></ul></li></ul>
   resources:
@@ -147,16 +147,100 @@ projects:
       width: 981
       height: 525
       alt: Comparison of simulated motor responses under no-load and loaded conditions.
-      caption: Comparison of motor models under no-load and loaded conditions.
+      caption: Simulated motor models under no-load and loaded conditions.
     - src: assets/projects/s7-control-interface.webp
       width: 1600
       height: 862
       alt: Motor control and measurement interface developed during the project.
       caption: Mock-up of the motor-control and measurement interface.
-    note: The model responses are <strong>simulations</strong>; the serial-measurement example shows <strong>data acquired from the real motor</strong>.
     links:
     - label: Source code and notebooks
       url: https://github.com/mlmdc/S7-stm32-ips
+- type: Nonlinear system identification · Fuzzy modelling · Model predictive control
+  title: Fuzzy modelling and control of an aerial crane
+  summary: A modelling study of an aerial crane, comparing fuzzy and neuro-fuzzy models before evaluating predictive control in simulation.
+  image:
+    src: assets/projects/helicrane-clustering-detail.webp
+    width: 570
+    height: 422
+    alt: Aerial-crane operating regions identified by Gustafson-Kessel clustering
+  repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
+  sections:
+  - heading: Goals and scope
+    html: <p>Using a supplied static dataset, the project develops and compares parametric, <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">fuzzy</a> and <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-fuzzy</a> representations of an <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">aerial crane</a>. It then investigates predictive control of the selected fuzzy model in simulation.</p>
+  - heading: Approach and technical choices
+    html: <p><em>MATLAB</em> scripts and a supplied compiled simulator are used to characterise the crane's dynamics and operating range from pseudo-random binary sequence (PRBS) and step inputs. Gustafson-Kessel clustering partitions the observations into five operating regions. Gaussian membership functions weight regularised least-squares estimates of local second-order ARX models with a two-sample delay. Their responses are compared with those of a NARX network with input and output delays and ten hidden neurons. Finally, the local models are converted to state-space form and combined in a predictive controller. The simulation tracks a first-order reference with stepped setpoints, an 80-sample prediction horizon and a control input limited to 0-1.3.</p>
+  - heading: Results and limitations
+    html: '<p>The figures show the simulated responses of the identified models and of the predictive controller on step and chirp references. Limitation: simulation only, on the supplied simulator, with no aggregate error metric computed.</p>'
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Identify system dynamics from designed excitation signals.</li><li>Develop local and neuro-fuzzy models of a nonlinear system.</li><li>Derive state-space representations and evaluate predictive control in simulation.</li><li>Assess and compare model performance using simulated responses.</li><li>Apply a structured modelling and control workflow to an aerial system.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>System identification:</strong> PRBS and step signals, ARX/NARX models, weighted least squares.</li><li><strong>Fuzzy modelling:</strong> Gustafson-Kessel clustering, neuro-fuzzy models.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/helicrane-response.webp
+      width: 1366
+      height: 645
+      alt: Controller response to stepped references.
+      caption: Qualitative step-response tracking.
+    - src: assets/projects/helicrane-chirp-detail.webp
+      width: 1366
+      height: 645
+      alt: Controller response to a chirp reference.
+      caption: Response to a chirp reference.
+    - src: assets/projects/helicrane-clustering-detail.webp
+      width: 570
+      height: 422
+      alt: Operating regions identified by Gustafson-Kessel clustering.
+      caption: Clustering of operating regions.
+    links:
+    - label: Source code, figures and resources
+      url: https://github.com/mlmdc/NL_fuzzy_modeling_controling
+- type: Localisation · Nonlinear estimation · Numerical optimisation
+  title: Position estimation using gradient-based methods
+  summary: A comparison of nonlinear least-squares methods for estimating position from noisy distance measurements.
+  image:
+    src: assets/icons/nl_triang_icon.webp
+    width: 560
+    height: 420
+    alt: Measurement circles and a position-estimation trajectory
+  repo: https://github.com/mlmdc/LM_triangulation
+  sections:
+  - heading: Goals and scope
+    html: <p>Given the coordinates of three reference stations and their noisy distance measurements to a phone, the task is to estimate the phone's position. Because measurement noise may prevent the three distance circles from intersecting at a single point, the position is estimated using <strong>Gauss-Newton</strong>, <strong>Levenberg-Marquardt</strong> and damped variants.</p>
+  - heading: Approach and technical choices
+    html: <p>The <em>MATLAB</em> script calculates predicted distances, residuals and the distance Jacobian, then compares Gauss-Newton, Levenberg-Marquardt (LM) and weighted LM (WLM). Gauss-Newton provides an undamped baseline; LM damps the updates, while WLM weights each station's measurement using its estimated variance. Three compiled <em>MATLAB</em> functions generate noisy measurements at each iteration.</p>
+  - heading: Results and limitations
+    html: '<p>The figures show the distance circles and the position estimates of each method on the project data. Finding: the cost drops quickly in the first iterations, then fluctuates, and standard LM becomes unstable over 5,000 iterations, so a convergence-based stopping criterion matters more than the iteration count.</p>'
+  - heading: Skills and technologies
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Formulate and solve a position-estimation problem from distance measurements.</li><li>Assess estimate quality using residuals and model sensitivity.</li><li>Compare iterative optimisation methods and account for measurement uncertainty.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Numerical estimation:</strong> nonlinear least squares, Gauss-Newton, Levenberg-Marquardt.</li><li><strong>Measurements and weighting:</strong> residuals, distance Jacobian, estimated variance.</li></ul></li></ul>
+  resources:
+    heading: Resources
+    figures:
+    - src: assets/projects/triangulation.webp
+      width: 550
+      height: 418
+      alt: Distance circles and position trajectory estimated using WLM.
+      caption: Position estimate and distance measurements using WLM.
+    - src: assets/projects/triangulation-wlm-gradient.webp
+      width: 570
+      height: 422
+      alt: Gradient of each WLM parameter over 5,000 iterations.
+      caption: WLM parameter gradients over 5,000 iterations.
+    - src: assets/projects/triangulation-lm-parameter-errors.webp
+      width: 570
+      height: 422
+      alt: Error for each LM parameter across iterations.
+      caption: LM parameter errors across iterations.
+    - src: assets/projects/triangulation-error-history.webp
+      width: 570
+      height: 422
+      alt: Error evolution over 5,000 iterations.
+      caption: Error evolution over 5,000 iterations.
+    links:
+    - label: Project report (PDF)
+      url: https://github.com/mlmdc/LM_triangulation/blob/main/Report.pdf
+    - label: Source code and figures
+      url: https://github.com/mlmdc/LM_triangulation
 - type: Instrumentation · Experimental modal analysis · Embedded data acquisition
   title: 'Flexion XS: vibration measurement, control and analysis'
   summary: 'A teaching platform for studying the vibrations of an instrumented ruler: development of the acquisition chain and analysis of the measurements.'
@@ -172,7 +256,7 @@ projects:
   - heading: Approach and technical choices
     html: <p>The STM32 acquires signals -including motor speed and accelerometer data- and drives the actuators. Measurements are streamed over a serial link, processed with Python scripts and saved for offline analysis. The notebooks examine frequency response, estimate natural frequencies and damping, and reconstruct mode shapes. These are compared with an Euler-Bernoulli finite-element beam model using the MAC criterion.</p>
   - heading: Results and limitations
-    html: <p>The project provides measurement files and notebooks covering free and harmonic responses. They demonstrate the experimental and analysis workflow. Identification of the third mode and repeatability still require further work, so the results do not constitute definitive model validation.</p>
+    html: '<p>Measurement files and notebooks cover free and harmonic responses, from embedded acquisition to modal comparison with the beam model. Limitation: the third mode and test repeatability still need work, so the model is not yet validated.</p>'
   - heading: Skills and technologies
     html: <ul><li><strong>Professional competencies</strong><ul><li>Analyse structural vibration using experimental measurements and mechanical models.</li><li>Characterise frequency and modal responses to assess structural dynamics.</li><li>Plan and conduct free-response and harmonic tests.</li><li>Design and evolve the acquisition chain for platform control and measurement processing.</li><li>Develop and improve an experimental platform from instrumentation through data processing.</li><li>Structure the measurement workflow from embedded acquisition to analysis of recorded data.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Embedded systems and acquisition:</strong> STM32 board, serial communication.</li><li><strong>Programming and analysis:</strong> Python.</li><li><strong>Modelling:</strong> finite elements, Euler-Bernoulli beam, MAC criterion.</li></ul></li></ul>
   resources:
@@ -206,84 +290,9 @@ projects:
     links:
     - label: Firmware, measurements and analysis
       url: https://github.com/mlmdc/Flexion-XS
-- type: Nonlinear system identification · Fuzzy modelling · Model predictive control
-  title: Fuzzy modelling and control of an aerial crane
-  summary: A modelling study of an aerial crane, comparing fuzzy and neuro-fuzzy models before evaluating predictive control in simulation.
-  image:
-    src: assets/projects/helicrane-clustering-detail.webp
-    width: 570
-    height: 422
-    alt: Aerial-crane operating regions identified by Gustafson-Kessel clustering
-  repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
-  sections:
-  - heading: Goals and scope
-    html: <p>Using a supplied static dataset, the project develops and compares parametric, <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">fuzzy</a> and <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-fuzzy</a> representations of an <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">aerial crane</a>. It then investigates predictive control of the selected fuzzy model in simulation. It is a theoretical, simulation-only study with no direct application to a real aerial crane.</p>
-  - heading: Approach and technical choices
-    html: <p><em>MATLAB</em> scripts and a supplied compiled simulator are used to characterise the crane's dynamics and operating range from pseudo-random binary sequence (PRBS) and step inputs. Gustafson-Kessel clustering partitions the observations into five operating regions. Gaussian membership functions weight regularised least-squares estimates of local second-order ARX models with a two-sample delay. Their responses are compared with those of a NARX network with input and output delays and ten hidden neurons. Finally, the local models are converted to state-space form and combined in a predictive controller. The simulation tracks a first-order reference with stepped setpoints, an 80-sample prediction horizon and a control input limited to 0-1.3.</p>
-  - heading: Results and limitations
-    html: '<p>The figures show qualitative simulated responses of the models and controller, not measurements from a real aerial crane. No aggregate error metric is reported: the aim is to learn modelling and control methods, not to deploy them.</p>'
-  - heading: Skills and technologies
-    html: <ul><li><strong>Professional competencies</strong><ul><li>Identify system dynamics from designed excitation signals.</li><li>Develop local and neuro-fuzzy models of a nonlinear system.</li><li>Derive state-space representations and evaluate predictive control in simulation.</li><li>Assess and compare model performance using simulated responses.</li><li>Apply a structured modelling and control workflow to an aerial system.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>System identification:</strong> PRBS and step signals, ARX/NARX models, weighted least squares.</li><li><strong>Fuzzy modelling:</strong> Gustafson-Kessel clustering, neuro-fuzzy models.</li></ul></li></ul>
-  resources:
-    heading: Resources
-    figures:
-    - src: assets/projects/helicrane-response.webp
-      width: 1366
-      height: 645
-      alt: Controller response to stepped references.
-      caption: Qualitative step-response tracking.
-    - src: assets/projects/helicrane-chirp-detail.webp
-      width: 1366
-      height: 645
-      alt: Controller response to a chirp reference.
-      caption: Response to a chirp reference.
-    - src: assets/projects/helicrane-clustering-detail.webp
-      width: 570
-      height: 422
-      alt: Operating regions identified by Gustafson-Kessel clustering.
-      caption: Clustering of operating regions.
-    links:
-    - label: Source code, figures and resources
-      url: https://github.com/mlmdc/NL_fuzzy_modeling_controling
-- type: Software engineering · Object-oriented programming · Team Git & CI/CD
-  title: Reignib
-  summary: A student software project to develop a narrative card game while applying object-oriented programming and collaborative development practices.
-  image:
-    src: assets/icons/reignib_icon.webp
-    width: 1200
-    height: 900
-    alt: Illustration from the Reignib game
-  repo: https://github.com/mlmdc/S6_CPO_Game
-  sections:
-  - heading: Goals and scope
-    html: <p>Inspired by Nerial's <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a>, this student project applies object-oriented Python to a complete software-development project. The game provides a practical setting for planning work, collaborating on code and using version control and continuous integration.</p>
-  - heading: Approach and technical choices
-    html: <p>The game is written in <strong>Python</strong>, with <a href="https://pyglet.org/" target="_blank" rel="noopener noreferrer">Pyglet</a> for graphics and input. Its object-oriented architecture separates cards, menus, statistics and narrative or technical events into dedicated classes. Card data and effects are stored in CSV files; Git and GitLab CI/CD support version control and integration throughout development.</p>
-  - heading: Results and limitations
-    html: <p>The result is a playable prototype featuring player choices, status indicators, menus, audio and local save files. The project focuses on applying software-engineering and project-management practices rather than delivering a commercial game.</p>
-  - heading: Skills and technologies
-    html: <ul><li><strong>Professional competencies</strong><ul><li>Design and structure an application using object-oriented principles.</li><li>Plan software development and coordinate contributions within a team.</li><li>Structure application data and integrate it into the software.</li><li>Establish an integration and delivery workflow.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Programming:</strong> Python.</li><li><strong>Version control and CI/CD:</strong> Git, GitLab CI/CD.</li><li><strong>Data:</strong> CSV files.</li></ul></li></ul>
-  resources:
-    heading: Resources
-    figures:
-    - src: assets/projects/reignib.webp
-      width: 1400
-      height: 788
-      alt: Urban landscape from the world of Reignib.
-      caption: The game's visual world.
-    - src: assets/projects/reignib-character-detail.webp
-      width: 512
-      height: 512
-      alt: Illustrated portrait of a Reignib character.
-      caption: A character from the game.
-    links:
-    - label: UML design document
-      url: https://github.com/mlmdc/S6_CPO_Game/blob/main/UML/REIGNIB_presentation.pdf
-    - label: Source code and resources
-      url: https://github.com/mlmdc/S6_CPO_Game
 - type: Supervised learning · Metaheuristic optimisation · Proof of work
   title: Breast-cancer classification with PSO and neural networks
-  summary: 'Proof of work: implementing and comparing two classification methods, particle swarm optimisation and a neural network, on breast-cancer data. A methods exercise rather than a finished project.'
+  summary: 'Proof of work: implementing and comparing two classification methods, particle swarm optimisation and a neural network, on breast-cancer data.'
   image:
     src: assets/icons/pso_nn_icons.webp
     width: 560
@@ -292,11 +301,11 @@ projects:
   repo: https://github.com/mlmdc/PSO_NN_bc
   sections:
   - heading: Goals and scope
-    html: '<p>This educational study uses 569 samples and 30 cell measurements from the Wisconsin Diagnostic Breast Cancer (WDBC) dataset, labelled benign or malignant. It compares <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">particle swarm optimisation</a> with <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">feedforward neural networks</a> for binary classification. This is a <strong>proof of work</strong>: it demonstrates the method (data preparation, training, cross-validation, comparison) rather than delivering a finished classifier. It is not a clinical diagnostic tool.</p>'
+    html: '<p>This educational study uses 569 samples and 30 cell measurements from the Wisconsin Diagnostic Breast Cancer (WDBC) dataset, labelled benign or malignant. It compares <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">particle swarm optimisation</a> with <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">feedforward neural networks</a> for binary classification. This is a <strong>proof of work</strong>: it demonstrates the method (data preparation, training, cross-validation, comparison) rather than delivering a finished classifier.</p>'
   - heading: Approach and technical choices
-    html: <p><em>MATLAB</em> scripts compare a feedforward neural network trained by backpropagation with a linear classifier whose weights are optimised using particle swarm optimisation (PSO). The data are divided into subsets for <strong>cross-validation</strong>, and the comparison reports the best validation result. Outputs are mapped to class codes 2 (malignant) and 4 (benign) using a threshold of 3. Inputs are used at their original scale, without normalisation. The report also describes a nonlinear-activation network experiment that is not reproduced in the versioned script. Because the same 569 samples are used for training or model selection, the results are not an independent evaluation.</p>
+    html: <p><em>MATLAB</em> scripts compare a feedforward neural network trained by backpropagation with a linear classifier whose weights are optimised using particle swarm optimisation (PSO). The data are divided into subsets for <strong>cross-validation</strong>, and the comparison reports the best validation result. Outputs are mapped to class codes 2 (malignant) and 4 (benign) using a threshold of 3. Inputs are used at their original scale, without normalisation.</p>
   - heading: Results and limitations
-    html: <p>The report gives accuracies of 99.12% for the nonlinear feedforward network and 97.53% for the PSO linear classifier. These scores are computed on the data used for training, so they validate the implementation of the methods, not their ability to generalise. Turning this into a finished project would require an independent test set, input normalisation and reproducing every experiment in the versioned script.</p>
+    html: '<p>The report gives 99.12% accuracy (564/569) for the nonlinear feedforward network and 97.53% (555/569) for the PSO linear classifier. Limitation: scores are computed on the training data and the nonlinear network is not reproduced in the versioned script, so they validate the implementation, not generalisation; the work is not a clinical tool.</p>'
   - heading: Skills and technologies
     html: <ul><li><strong>Professional competencies</strong><ul><li>Implement and compare supervised classifiers using multidimensional data.</li><li>Evaluate classification performance and analyse model errors.</li><li>Optimise classifier parameters and assess alternative learning approaches.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Models and optimisation:</strong> feedforward neural network, particle swarm, linear classifier.</li><li><strong>Data and evaluation:</strong> WDBC dataset, cross-validation, confusion matrices.</li></ul></li></ul>
   resources:
@@ -338,7 +347,7 @@ projects:
   - heading: Approach and technical choices
     html: <p>The scripts compare estimation results using <strong>normalisation</strong> methods including <a href="https://en.wikipedia.org/wiki/Feature_scaling" target="_blank" rel="noopener noreferrer">min-max scaling</a> and <a href="https://fr.wikipedia.org/wiki/Score_z" target="_blank" rel="noopener noreferrer">z-score standardisation</a>. The number of principal components is selected to explain 95% of the cumulative variance. A separate PCR experiment introduces a correlated synthetic input to examine changes in the estimated coefficients; the script also includes seven-fold cross-validation.</p>
   - heading: Results and limitations
-    html: <p>The figures show fitted curves, prediction errors and coefficient changes for 21 observations across the scaling and correlation experiments. Results from the collinearity experiment may vary between runs.</p>
+    html: '<p>The figures show fitted curves, prediction errors and coefficient changes across the scaling and correlation experiments. Limitation: with 21 observations, the results are exploratory, and the collinearity experiment varies between runs.</p>'
   - heading: Skills and technologies
     html: <ul><li><strong>Professional competencies</strong><ul><li>Develop and compare regression models using experimental data.</li><li>Assess collinearity and select an appropriate representation of the variables.</li><li>Prepare data and evaluate model performance while accounting for methodological limitations.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Regression:</strong> least squares, PCA, PCR.</li><li><strong>Preprocessing and evaluation:</strong> min-max scaling, z-score standardisation, seven-fold cross-validation.</li></ul></li></ul>
   resources:
@@ -362,52 +371,42 @@ projects:
     links:
     - label: Scripts, data and additional figures
       url: https://github.com/mlmdc/PCA_PCR_model_identification
-- type: Localisation · Nonlinear estimation · Numerical optimisation
-  title: Position estimation using gradient-based methods
-  summary: A comparison of nonlinear least-squares methods for estimating position from noisy distance measurements.
+- type: Software engineering · Object-oriented programming · Team Git & CI/CD
+  title: Reignib
+  summary: A student software project to develop a narrative card game while applying object-oriented programming and collaborative development practices.
   image:
-    src: assets/icons/nl_triang_icon.webp
-    width: 560
-    height: 420
-    alt: Measurement circles and a position-estimation trajectory
-  repo: https://github.com/mlmdc/LM_triangulation
+    src: assets/icons/reignib_icon.webp
+    width: 1200
+    height: 900
+    alt: Illustration from the Reignib game
+  repo: https://github.com/mlmdc/S6_CPO_Game
   sections:
   - heading: Goals and scope
-    html: <p>Given the coordinates of three reference stations and their noisy distance measurements to a phone, the task is to estimate the phone's position. Because measurement noise may prevent the three distance circles from intersecting at a single point, the position is estimated using <strong>Gauss-Newton</strong>, <strong>Levenberg-Marquardt</strong> and damped variants.</p>
+    html: <p>Inspired by Nerial's <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a>, this student project applies object-oriented Python to a complete software-development project. The game provides a practical setting for planning work, collaborating on code and using version control and continuous integration.</p>
   - heading: Approach and technical choices
-    html: <p>The <em>MATLAB</em> script calculates predicted distances, residuals and the distance Jacobian, then compares Gauss-Newton, Levenberg-Marquardt (LM) and weighted LM (WLM). Gauss-Newton provides an undamped baseline; LM damps the updates, while WLM weights each station's measurement using its estimated variance. Three compiled <em>MATLAB</em> functions generate noisy measurements at each iteration.</p>
+    html: <p>The game is written in <strong>Python</strong>, with <a href="https://pyglet.org/" target="_blank" rel="noopener noreferrer">Pyglet</a> for graphics and input. Its object-oriented architecture separates cards, menus, statistics and narrative or technical events into dedicated classes. Card data and effects are stored in CSV files; Git and GitLab CI/CD support version control and integration throughout development.</p>
   - heading: Results and limitations
-    html: <p>The supplied measurements are used in the residual and Jacobian calculations. The figures show the distance circles and position-estimation trajectories for the compared methods, allowing the methods' position estimates to be compared on the project dataset.</p>
+    html: <p>The result is a playable prototype featuring player choices, status indicators, menus, audio and local save files, developed as a team with Git and GitLab CI/CD.</p>
   - heading: Skills and technologies
-    html: <ul><li><strong>Professional competencies</strong><ul><li>Formulate and solve a position-estimation problem from distance measurements.</li><li>Assess estimate quality using residuals and model sensitivity.</li><li>Compare iterative optimisation methods and account for measurement uncertainty.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Software:</strong> MATLAB.</li><li><strong>Numerical estimation:</strong> nonlinear least squares, Gauss-Newton, Levenberg-Marquardt.</li><li><strong>Measurements and weighting:</strong> residuals, distance Jacobian, estimated variance.</li></ul></li></ul>
+    html: <ul><li><strong>Professional competencies</strong><ul><li>Design and structure an application using object-oriented principles.</li><li>Plan software development and coordinate contributions within a team.</li><li>Structure application data and integrate it into the software.</li><li>Establish an integration and delivery workflow.</li></ul></li><li><strong>Technologies and software</strong><ul><li><strong>Programming:</strong> Python.</li><li><strong>Version control and CI/CD:</strong> Git, GitLab CI/CD.</li><li><strong>Data:</strong> CSV files.</li></ul></li></ul>
   resources:
     heading: Resources
     figures:
-    - src: assets/projects/triangulation.webp
-      width: 550
-      height: 418
-      alt: Distance circles and position trajectory estimated using WLM.
-      caption: Position estimate and distance measurements using WLM.
-    - src: assets/projects/triangulation-wlm-gradient.webp
-      width: 570
-      height: 422
-      alt: Gradient of each WLM parameter over 5,000 iterations.
-      caption: WLM parameter gradients over 5,000 iterations.
-    - src: assets/projects/triangulation-lm-parameter-errors.webp
-      width: 570
-      height: 422
-      alt: Error for each LM parameter across iterations.
-      caption: LM parameter errors across iterations.
-    - src: assets/projects/triangulation-error-history.webp
-      width: 570
-      height: 422
-      alt: Error evolution over 5,000 iterations.
-      caption: Error evolution over 5,000 iterations.
+    - src: assets/projects/reignib.webp
+      width: 1400
+      height: 788
+      alt: Urban landscape from the world of Reignib.
+      caption: The game's visual world.
+    - src: assets/projects/reignib-character-detail.webp
+      width: 512
+      height: 512
+      alt: Illustrated portrait of a Reignib character.
+      caption: A character from the game.
     links:
-    - label: Project report (PDF)
-      url: https://github.com/mlmdc/LM_triangulation/blob/main/Report.pdf
-    - label: Source code and figures
-      url: https://github.com/mlmdc/LM_triangulation
+    - label: UML design document
+      url: https://github.com/mlmdc/S6_CPO_Game/blob/main/UML/REIGNIB_presentation.pdf
+    - label: Source code and resources
+      url: https://github.com/mlmdc/S6_CPO_Game
 experience:
 - date: September 2025 - March 2026
   title: Robotics engineer intern
