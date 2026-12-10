@@ -78,6 +78,8 @@ projects:
     alt: Diagram of the Tangram interface connected to a UR5e robot
   repo: https://github.com/mlmdc/UR_tangram_control
   sections:
+  - heading: Context
+    html: '<p>Robotics course project at the University of Ljubljana, carried out by a team of two over 10 weeks. I was responsible for all of the code and the robotics side: the Python application, the communication with the robot and the PolyScope program. The project was completed successfully.</p>'
   - heading: Goals and scope
     html: <p>The project links a Tangram layout created on a Pygame screen to its assembly by a <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">UR5e robot</a>. The camera-recognition program and reference-frame calibration were provided at the outset. The project work is focused on the PC-side editor and the UR5e program. The editor lets users arrange the pieces and converts the layout into robot poses.</p>
   - heading: Approach and technical choices
@@ -127,6 +129,8 @@ projects:
     alt: DC motor studied in the control project
   repo: https://github.com/mlmdc/S7-stm32-ips
   sections:
+  - heading: Context
+    html: <p>Course project at ENIB, originally carried out by a team of four over 14 weeks (about 5 hours a week). I then reworked it on my own to document it and bring it to the professional version presented here.</p>
   - heading: Goals and scope
     html: <p>The project develops embedded control for a DC motor, with speed, torque and position as target quantities. The work covers measurement acquisition, actuator drive and the organisation of the control loops.</p>
   - heading: Approach and technical choices
@@ -166,6 +170,8 @@ projects:
     alt: Aerial-crane operating regions identified by Gustafson-Kessel clustering
   repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
   sections:
+  - heading: Context
+    html: <p>Individual research project within a course at the University of Ljubljana, representing about 100 hours of work. I carried out the whole project alone, from the first implementation to the final report and this documented version.</p>
   - heading: Goals and scope
     html: <p>Using a supplied static dataset, the project develops and compares parametric, <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">fuzzy</a> and <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-fuzzy</a> representations of an <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">aerial crane</a>. It then investigates predictive control of the selected fuzzy model in simulation.</p>
   - heading: Approach and technical choices
@@ -205,6 +211,8 @@ projects:
     alt: Measurement circles and a position-estimation trajectory
   repo: https://github.com/mlmdc/LM_triangulation
   sections:
+  - heading: Context
+    html: <p>Individual research project within a course at the University of Ljubljana, representing about 60 hours of work. I carried out the whole project alone, from the first implementation to the final report and this documented version.</p>
   - heading: Goals and scope
     html: <p>Given the coordinates of three reference stations and their noisy distance measurements to a phone, the task is to estimate the phone's position. Because measurement noise may prevent the three distance circles from intersecting at a single point, the position is estimated using <strong>Gauss-Newton</strong>, <strong>Levenberg-Marquardt</strong> and damped variants.</p>
   - heading: Approach and technical choices
@@ -251,6 +259,8 @@ projects:
     alt: Flexion XS experimental rig with ruler, motor and measurement electronics
   repo: https://github.com/mlmdc/Flexion-XS
   sections:
+  - heading: Context
+    html: <p>Course project at ENIB, originally carried out by a team of four over 14 weeks (about 8 hours a week). I then reworked it on my own to document it and bring it to the professional version presented here.</p>
   - heading: Goals and scope
     html: <p>Built around an <a href="https://www.st.com/en/microcontrollers-microprocessors/stm32f411re.html" target="_blank" rel="noopener noreferrer">STM32F411RE</a>, this teaching platform investigates the vibration of a metallic ruler modelled as a thin vibrating beam. Acquired measurements support mechanical modelling and the study of natural frequencies, damping, mode shapes and parameter-estimation methods.</p>
   - heading: Approach and technical choices
@@ -300,6 +310,8 @@ projects:
     alt: PSO classification compared with reference labels
   repo: https://github.com/mlmdc/PSO_NN_bc
   sections:
+  - heading: Context
+    html: <p>Individual research project within a course at the University of Ljubljana, representing about 30 hours of work. I carried out the whole project alone, from the first implementation to the final report and this documented version.</p>
   - heading: Goals and scope
     html: '<p>This educational study uses 569 samples and 30 cell measurements from the Wisconsin Diagnostic Breast Cancer (WDBC) dataset, labelled benign or malignant. It compares <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">particle swarm optimisation</a> with <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">feedforward neural networks</a> for binary classification. This is a <strong>proof of work</strong>: it demonstrates the method (data preparation, training, cross-validation, comparison) rather than delivering a finished classifier.</p>'
   - heading: Approach and technical choices
@@ -342,6 +354,8 @@ projects:
     alt: Comparison of least-squares and PCA predictions
   repo: https://github.com/mlmdc/PCA_PCR_model_identification
   sections:
+  - heading: Context
+    html: <p>Individual research project within a course at the University of Ljubljana, representing about 50 hours of work. I carried out the whole project alone, from the first implementation to the final report and this documented version.</p>
   - heading: Goals and scope
     html: <p>The project examines how data preparation affects <a href="https://en.wikipedia.org/wiki/Least_squares" target="_blank" rel="noopener noreferrer">least-squares estimation (LSE)</a> of a chemical process. It compares raw-data least squares with <a href="https://fr.wikipedia.org/wiki/Analyse_en_composantes_principales" target="_blank" rel="noopener noreferrer">principal component analysis (PCA)</a> and <a href="https://en.wikipedia.org/wiki/Principal_component_regression" target="_blank" rel="noopener noreferrer">principal component regression (PCR)</a>. <em>MATLAB</em> scripts estimate I_EFF from A_FLOW, T_H2O and C_ACID, examining the effects of scaling and correlation on model parameters and predictions.</p>
   - heading: Approach and technical choices
@@ -381,6 +395,8 @@ projects:
     alt: Illustration from the Reignib game
   repo: https://github.com/mlmdc/S6_CPO_Game
   sections:
+  - heading: Context
+    html: <p>Course project at ENIB, carried out by a team of four over 12 weeks (about 5 hours a week). I was the team’s technical lead and one of its developers.</p>
   - heading: Goals and scope
     html: <p>Inspired by Nerial's <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a>, this student project applies object-oriented Python to a complete software-development project. The game provides a practical setting for planning work, collaborating on code and using version control and continuous integration.</p>
   - heading: Approach and technical choices

@@ -77,6 +77,8 @@ projects:
     alt: Illustration du projet de pilotage d’un robot UR5e pour un tangram
   repo: https://github.com/mlmdc/UR_tangram_control
   sections:
+  - heading: Contexte
+    html: '<p>Projet du cours de robotique de l’Université de Ljubljana, réalisé en binôme sur 10 semaines. J’ai pris en charge l’ensemble du code et la partie robotique : application Python, communication avec le robot et programme PolyScope. Le projet a été mené à bien.</p>'
   - heading: Problématique et objectifs
     html: <p>Le projet vise à relier une disposition dessinée des sept pièces de Tangram à une réalisation de cette disposition par un bras <a href="https://www.universal-robots.com/media/1820975/07_2021_ur5e_fact_sheet_fr_web.pdf" target="_blank" rel="noopener noreferrer">robot UR5e</a>. Seuls le programme de <strong>reconnaissance par caméra</strong> et la <strong>calibration du repère</strong> ont été initialement fournis ; le travail réalisé porte sur l’éditeur côté PC et sur le programme du robot UR5e.</p> <p>À partir de pièces placées aléatoirement sur un repère, le robot doit identifier leurs positions, les saisir et les placer selon la disposition. Le programme <strong>Python</strong>, quant à lui, doit permettre de dessiner les pièces et de transformer leurs positions en poses robotiques (positions et orientations).</p>
   - heading: Approches et choix techniques
@@ -126,6 +128,8 @@ projects:
     alt: Illustration du projet de contrôle-commande d’un moteur à courant continu
   repo: https://github.com/mlmdc/S7-stm32-ips
   sections:
+  - heading: Contexte
+    html: <p>Projet de cours à l’ENIB, réalisé à l’origine en équipe de quatre sur 14 semaines (environ 5 h par semaine). Je l’ai ensuite repris seul pour le documenter et l’amener à la version professionnelle présentée ici.</p>
   - heading: Problématique et objectifs
     html: <p>À partir d’un moteur à courant continu et d’une carte STM32, la problématique consiste à concevoir une commande embarquée pour piloter le moteur en vitesse, en couple et en position. Il faut développer l’acquisition des mesures et le pilotage de l’actionneur, puis structurer les boucles de commande adaptées aux trois grandeurs voulues.</p>
   - heading: Approches et choix techniques
@@ -165,6 +169,8 @@ projects:
     alt: Zones de fonctionnement de la grue volante identifiées par clustering de Gustafson-Kessel
   repo: https://github.com/mlmdc/NL_fuzzy_modeling_controling
   sections:
+  - heading: Contexte
+    html: <p>Projet de recherche individuel mené dans le cadre d’un cours à l’Université de Ljubljana, pour environ 100 heures de travail. J’ai réalisé seul l’ensemble du projet, de la première implémentation au rapport final et à cette version documentée.</p>
   - heading: Problématique et objectifs
     html: <p>Le projet explore, à partir d’un jeu de données statiques fourni, la représentation d’une <a href="https://en.wikipedia.org/wiki/Aerial_crane" target="_blank" rel="noopener noreferrer">grue volante</a>. L’étude porte sur plusieurs modèles, du modèle paramétrique aux <a href="https://en.wikipedia.org/wiki/Fuzzy_logic" target="_blank" rel="noopener noreferrer">modèles flous</a> et <a href="https://en.wikipedia.org/wiki/Neuro-fuzzy" target="_blank" rel="noopener noreferrer">neuro-flous</a>, afin de les implémenter et de les comparer.</p> <p>Une seconde partie porte sur la commande prédictive du meilleur modèle flou de la grue volante.</p>
   - heading: Approches et choix techniques
@@ -204,6 +210,8 @@ projects:
     alt: Illustration du projet d’estimation de position par triangulation non linéaire
   repo: https://github.com/mlmdc/LM_triangulation
   sections:
+  - heading: Contexte
+    html: <p>Projet de recherche individuel mené dans le cadre d’un cours à l’Université de Ljubljana, pour environ 60 heures de travail. J’ai réalisé seul l’ensemble du projet, de la première implémentation au rapport final et à cette version documentée.</p>
   - heading: Problématique et objectifs
     html: '<p>Les coordonnées de trois stations de base et les distances bruitées qui les séparent du téléphone sont connues : sa position doit être estimée à partir de ces mesures. Le bruit pouvant empêcher les trois cercles de se croiser exactement, il n’existe pas de solution exacte, mais seulement une estimation du point de croisement. Cette estimation repose sur les méthodes de <strong>Gauss-Newton</strong> et de <strong>Levenberg-Marquardt</strong>, ainsi que sur les variantes amorties de cette dernière.</p>'
   - heading: Approches et choix techniques
@@ -250,6 +258,8 @@ projects:
     alt: Illustration du projet expérimental Flexion XS
   repo: https://github.com/mlmdc/Flexion-XS
   sections:
+  - heading: Contexte
+    html: <p>Projet de cours à l’ENIB, réalisé à l’origine en équipe de quatre sur 14 semaines (environ 8 h par semaine). Je l’ai ensuite repris seul pour le documenter et l’amener à la version professionnelle présentée ici.</p>
   - heading: Problématique et objectifs
     html: <p>Cette plateforme pédagogique, basée sur une carte <a href="https://www.st.com/en/microcontrollers-microprocessors/stm32f411re.html" target="_blank" rel="noopener noreferrer">STM32F411RE</a>, sert à caractériser les vibrations d’une réglette assimilée à une poutre, puis à utiliser les mesures afin de déterminer un modèle mécanique. L’étude porte autant sur les fréquences propres, l’amortissement et les formes modales que sur les différents modèles d’inférence des paramètres.</p>
   - heading: Approches et choix techniques
@@ -299,6 +309,8 @@ projects:
     alt: Illustration du projet de classification par essaim particulaire et réseau de neurones
   repo: https://github.com/mlmdc/PSO_NN_bc
   sections:
+  - heading: Contexte
+    html: <p>Projet de recherche individuel mené dans le cadre d’un cours à l’Université de Ljubljana, pour environ 30 heures de travail. J’ai réalisé seul l’ensemble du projet, de la première implémentation au rapport final et à cette version documentée.</p>
   - heading: Problématique et objectifs
     html: '<p>L’étude comparative s’appuie sur un extrait du jeu de données Wisconsin Diagnostic Breast Cancer (WDBC), qui contient 569 échantillons décrits par 30 mesures cellulaires et classés comme bénins ou malins. Le projet vise à comparer deux méthodes de <strong>classification</strong>, <a href="https://en.wikipedia.org/wiki/Particle_swarm_optimization" target="_blank" rel="noopener noreferrer">l''optimisation par essaim particulaire</a> et par <a href="https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_feedforward" target="_blank" rel="noopener noreferrer">réseau de neurones feedforward</a>, à partir des prédictions de malignité des échantillons. Il s’agit d’une <strong>preuve de travail</strong> : il démontre la maîtrise de la démarche (préparation des données, entraînement, validation croisée, comparaison) plutôt qu’il ne livre un classifieur finalisé.</p>'
   - heading: Approches et choix techniques
@@ -341,6 +353,8 @@ projects:
     alt: Illustration du projet d’identification de modèles par LSE et ACP
   repo: https://github.com/mlmdc/PCA_PCR_model_identification
   sections:
+  - heading: Contexte
+    html: <p>Projet de recherche individuel mené dans le cadre d’un cours à l’Université de Ljubljana, pour environ 50 heures de travail. J’ai réalisé seul l’ensemble du projet, de la première implémentation au rapport final et à cette version documentée.</p>
   - heading: Problématique et objectifs
     html: '<p>Le projet a pour objectif de comparer l’influence de différentes méthodes de préparation des données sur les performances d’une estimation par la <a href="https://en.wikipedia.org/wiki/Least_squares" target="_blank" rel="noopener noreferrer">méthode des moindres carrés (LSE)</a>. Trois approches sont étudiées : l’utilisation des données brutes, l’application d’une <a href="https://fr.wikipedia.org/wiki/Analyse_en_composantes_principales" target="_blank" rel="noopener noreferrer">analyse en composantes principales (ACP)</a> et le recours à une <a href="https://en.wikipedia.org/wiki/Principal_component_regression" target="_blank" rel="noopener noreferrer">régression sur composantes principales (PCR)</a>.</p> <p>La variable de sortie I_EFF est estimée à partir de trois variables explicatives : A_FLOW, T_H2O et C_ACID. À l’aide de scripts <i>MATLAB</i>, l’étude évalue l’impact des différentes méthodes de préparation des données sur les paramètres du modèle final et la précision des prédictions. Une attention particulière est portée à l’influence de l’échelle des variables et de leurs corrélations sur les résultats obtenus.</p>'
   - heading: Approches et choix techniques
@@ -380,6 +394,8 @@ projects:
     alt: Illustration du projet de jeu de cartes narratif Reignib
   repo: https://github.com/mlmdc/S6_CPO_Game
   sections:
+  - heading: Contexte
+    html: <p>Projet de cours à l’ENIB, réalisé en équipe de quatre sur 12 semaines (environ 5 h par semaine). J’en étais le responsable technique et l’un des développeurs.</p>
   - heading: Problématique et objectifs
     html: <p>Reignib est un projet étudiant inspiré du jeu <a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns</a> de Nerial, conçu pour mettre en pratique la programmation orientée objet en Python dans le cadre d’un projet technique complet. La conception d’un jeu de cartes fournit un cadre concret pour organiser le développement, collaborer sur le code et appliquer des outils de gestion des versions et d’intégration continue.</p>
   - heading: Approches et choix techniques
