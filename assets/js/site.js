@@ -109,7 +109,7 @@
       interest.style.animation = "none";
       void interest.offsetWidth;
       interest.style.animation = "";
-    }, 2800);
+    }, 5000);
   }
 
   /* ---------- Legal notice ---------- */

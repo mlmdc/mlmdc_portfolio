@@ -22,16 +22,18 @@ ui:
   cv_aria: Open the PDF resume in a new tab
   cv_file: assets/cv-en.pdf
   theme_aria: Dark mode
-  eyebrow: Robotics · control systems · embedded systems
   interest: Robotics and autonomous systems
   interests:
   - Robotics
   - Embedded systems
-  - Mechatronics
+  - Sensor fusion
   - Control systems
+  - State estimation
+  - Mechatronics
   - Systems modelling
   - Data analysis
-  hero_copy: Engineering systems from modelling through implementation. Explore projects spanning robotics, control systems, embedded software and data analysis.
+  hero_copy: Robotics engineer (ENIB, 2026), I design and characterise autonomous systems in real conditions, from pose estimation of underwater manipulator arms at Ifremer to real-time multi-sensor monitoring at Centrale Nantes. Each project below comes with its context, its code and its limits.
+  hero_goal: Seeking an R&D role in robotics and autonomous systems · France and Europe
   cta_projects: Explore projects
   cta_contact: Get in touch
   projects_title: Projects
@@ -446,7 +448,7 @@ experience:
   - heading: Results
     html: <ul><li>Completed a state-of-the-art review and status assessment of the Nautile for the preliminary modernisation study.</li><li>Evaluated components for potential integration into French Oceanographic Fleet vehicles.</li><li>Built and used a Nautile model in real-time simulation for testing and development.</li><li>Compiled a dataset to support the comparison and selection of new manipulator arms.</li></ul>
   - heading: Skills and technologies
-    html: '<ul><li><strong>Skills</strong><ul><li>Robotic modelling and performance analysis of manipulator arms.</li><li>Real-time simulation of the Nautile and its arms.</li><li>Data analysis for pose estimation and arm comparison.</li></ul></li><li><strong>Technologies</strong><ul><li><strong>Robotics and simulation:</strong> ROS 2, Stonefish, Docker.</li><li><strong>Programming:</strong> C++, Python, MATLAB.</li><li><strong>Tools:</strong> STM32CubeIDE, Git, GitLab.</li><li><strong>3D modelling:</strong> Autodesk Inventor, Blender.</li></ul></li></ul>'
+    html: <ul><li><strong>Skills</strong><ul><li>Robotic modelling and performance analysis of manipulator arms.</li><li>Real-time simulation of the Nautile and its arms.</li><li>Data analysis for pose estimation and arm comparison.</li></ul></li><li><strong>Technologies</strong><ul><li><strong>Robotics and simulation:</strong> ROS 2, Stonefish, Docker.</li><li><strong>Programming:</strong> C++, Python, MATLAB.</li><li><strong>Tools:</strong> STM32CubeIDE, Git, GitLab.</li><li><strong>3D modelling:</strong> Autodesk Inventor, Blender.</li></ul></li></ul>
   - heading: About Ifremer
     html: <p>Ifremer is a French public industrial and commercial establishment, overseen by the ministries responsible for ecological transition and higher education and research. Based in Toulon, its Submersibles Unit develops and maintains underwater intervention, reconnaissance and surveillance systems and methods for operational and exploratory purposes.</p>
   figures:

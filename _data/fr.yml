@@ -21,16 +21,18 @@ ui:
   cv_aria: Afficher le CV au format PDF dans un nouvel onglet
   cv_file: assets/cv.pdf
   theme_aria: Mode sombre
-  eyebrow: Robotique · contrôle-commande · systèmes embarqués
   interest: Robotique et systèmes autonomes
   interests:
   - Robotique
   - Systèmes embarqués
-  - Mécatronique
+  - Fusion de capteurs
   - Contrôle-commande
+  - Estimation d’état
+  - Mécatronique
   - Modélisation des systèmes
   - Analyse de données
-  hero_copy: Ingénierie des systèmes, de la modélisation à la mise en œuvre. Ce portfolio présente des projets en robotique, contrôle-commande, logiciel embarqué et analyse de données.
+  hero_copy: Ingénieur robotique (ENIB, 2026), je conçois et caractérise des systèmes autonomes en conditions réelles, de l’estimation de pose de bras manipulateurs sous-marins à l’Ifremer au monitoring multi-capteurs temps réel à Centrale Nantes. Chaque projet présenté ici est accompagné de son contexte, de son code et de ses limites.
+  hero_goal: Poste R&D recherché en robotique et systèmes autonomes · France et Europe
   cta_projects: Consulter les projets
   cta_contact: Me contacter
   projects_title: Projets
@@ -445,7 +447,7 @@ experience:
   - heading: Résultats
     html: <ul> <li>Réalisation d’un état de l’art et d’un état des lieux du Nautile pour la pré-étude de modernisation.</li> <li>Évaluation de composants en vue de leur intégration sur les engins de la Flotte océanographique française.</li> <li>Construction et exploitation d’un modèle du Nautile en simulation temps réel pour les essais et le développement.</li> <li>Constitution d’un jeu de données pour comparer et sélectionner de nouveaux bras manipulateurs.</li> </ul>
   - heading: Compétences et technologies
-    html: '<ul><li><strong>Compétences</strong><ul><li>Modélisation robotique et analyse des performances de bras manipulateurs.</li><li>Simulation temps réel du Nautile et de ses bras.</li><li>Analyse de données pour l’estimation de pose et la comparaison des bras.</li></ul></li><li><strong>Technologies</strong><ul><li><strong>Robotique et simulation :</strong> ROS 2, Stonefish, Docker.</li><li><strong>Programmation :</strong> C++, Python, MATLAB.</li><li><strong>Outils :</strong> STM32CubeIDE, Git, GitLab.</li><li><strong>Modélisation 3D :</strong> Autodesk Inventor, Blender.</li></ul></li></ul>'
+    html: <ul><li><strong>Compétences</strong><ul><li>Modélisation robotique et analyse des performances de bras manipulateurs.</li><li>Simulation temps réel du Nautile et de ses bras.</li><li>Analyse de données pour l’estimation de pose et la comparaison des bras.</li></ul></li><li><strong>Technologies</strong><ul><li><strong>Robotique et simulation :</strong> ROS 2, Stonefish, Docker.</li><li><strong>Programmation :</strong> C++, Python, MATLAB.</li><li><strong>Outils :</strong> STM32CubeIDE, Git, GitLab.</li><li><strong>Modélisation 3D :</strong> Autodesk Inventor, Blender.</li></ul></li></ul>
   - heading: À propos de l’Ifremer
     html: <p>L’Ifremer est un établissement public à caractère industriel et commercial (EPIC), placé sous la tutelle des ministères chargés de la Transition écologique et de l’Enseignement supérieur et de la Recherche. Basée à Toulon, l’Unité des sous-marins développe et suit les systèmes et méthodes d’intervention, de reconnaissance et de surveillance sous-marines, à des fins opérationnelles ou exploratoires.</p>
   figures:
