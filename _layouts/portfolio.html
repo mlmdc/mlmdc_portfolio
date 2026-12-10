@@ -144,43 +144,34 @@
 <body>
   <div class="page">
     <header class="topbar">
-      <div class="brand">
-        <a class="wordmark" href="#home">{{ site.author.name }}</a>
-        <nav class="language-switch" aria-label="{{ ui.lang_aria }}">
-          <a href="{{ url_fr }}" hreflang="fr" lang="fr" data-lang="fr" aria-label="{{ ui.lang_names.fr }}" title="{{ ui.lang_names.fr }}"{% if page.lang == 'fr' %} aria-current="page"{% endif %}>
-            <svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+      <a class="wordmark" href="#home">{{ site.author.name }}</a>
+      <nav class="main-nav" aria-label="{{ ui.nav_aria }}">
+        <a class="nav-link" href="#projects">{{ ui.nav[0] }}</a>
+        <a class="nav-link" href="#experience">{{ ui.nav[1] }}</a>
+        <a class="nav-link" href="#contact">{{ ui.nav[2] }}</a>
+      </nav>
+      <div class="header-actions">
+        {%- if page.lang == 'en' %}
+        <a class="header-button language-button" href="{{ url_fr }}" hreflang="fr" lang="fr" data-lang="fr" title="{{ ui.lang_names.fr }}">
+          <svg class="language-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
               <rect width="8" height="16" fill="#0055a4"/>
               <rect x="8" width="8" height="16" fill="#fff"/>
               <rect x="16" width="8" height="16" fill="#ef4135"/>
             </svg>
-            <span>FR</span>
-          </a>
-          <a href="{{ url_en }}" hreflang="en" lang="en" data-lang="en" aria-label="{{ ui.lang_names.en }}" title="{{ ui.lang_names.en }}"{% if page.lang == 'en' %} aria-current="page"{% endif %}>
-            <svg class="language-flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
+          FR
+        </a>
+        {%- else %}
+        <a class="header-button language-button" href="{{ url_en }}" hreflang="en" lang="en" data-lang="en" title="{{ ui.lang_names.en }}">
+          <svg class="language-flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">
               <rect width="60" height="30" fill="#012169"/>
               <path d="m0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/>
               <path d="m0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="2.5"/>
               <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
               <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
             </svg>
-            <span>EN</span>
-          </a>
-        </nav>
-      </div>
-      <div class="header-actions">
-        <nav aria-label="{{ ui.nav_aria }}">
-          <a class="nav-link" href="#projects">{{ ui.nav[0] }}</a>
-          <a class="nav-link" href="#experience">{{ ui.nav[1] }}</a>
-          <a class="nav-link" href="#contact">{{ ui.nav[2] }}</a>
-        </nav>
-        <a class="cv-link" href="{{ ui.cv_file | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.cv_aria }}">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M5 1.75h6l4 4v12.5H5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M11 1.75v4h4M7.2 10.4h5.6M7.2 13.2h5.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M7.2 16.1h3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-          {{ ui.cv_label }}
+          EN
         </a>
+        {%- endif %}
         <label class="theme-toggle">
           <input id="theme-switch" type="checkbox" role="switch" aria-label="{{ ui.theme_aria }}">
           <span class="theme-toggle-track" aria-hidden="true">
@@ -195,6 +186,12 @@
             </span>
           </span>
         </label>
+        <a class="header-button cv-button" href="{{ ui.cv_file | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.cv_aria }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/>
+          </svg>
+          {{ ui.cv_label }}
+        </a>
       </div>
     </header>
 

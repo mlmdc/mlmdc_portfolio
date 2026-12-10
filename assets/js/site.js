@@ -17,7 +17,7 @@
   const interest = document.querySelector("#dynamic-interest");
 
   /* ---------- Language switch: remember the reader's explicit choice ---------- */
-  document.querySelectorAll(".language-switch a[data-lang]").forEach(link => {
+  document.querySelectorAll(".language-button[data-lang]").forEach(link => {
     link.addEventListener("click", () => {
       const chosen = link.dataset.lang;
       let stored = false;
